@@ -1,0 +1,26 @@
+name: Update Daily Fuel Prices
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # Runs daily at 6:30 AM IST
+  workflow_dispatch:    # Lets you click "Run workflow" manually
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python update_fuel.py
+      - name: Commit updated fuel.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fuel.json
+          git diff --staged --quiet || git commit -m "Update daily fuel prices"
+          git push
