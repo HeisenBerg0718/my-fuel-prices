@@ -1,0 +1,2962 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bullion &amp; Fuel Pulse — Live Indian City Price Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            slate: { 950: '#090d16' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.85) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(12px);
+    }
+    .gold-glow {
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.28), 0 12px 32px -12px rgba(245, 158, 11, 0.22);
+    }
+    .spin-slow {
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    /* Crisp Daylight Light Theme */
+    html.light body {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    html.light header {
+      background-color: rgba(255, 255, 255, 0.92) !important;
+      border-color: rgba(148, 163, 184, 0.35) !important;
+    }
+    html.light .glass-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.96) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.32) !important;
+      box-shadow: 0 4px 20px -8px rgba(15, 23, 42, 0.08);
+    }
+    html.light .text-white { color: #0f172a !important; }
+    html.light .text-slate-100 { color: #1e293b !important; }
+    html.light .text-slate-200 { color: #334155 !important; }
+    html.light .text-slate-300 { color: #475569 !important; }
+    html.light .text-slate-400 { color: #64748b !important; }
+    html.light .bg-slate-950,
+    html.light .bg-slate-950\/90,
+    html.light .bg-slate-950\/80 { background-color: rgba(241, 245, 249, 0.92) !important; }
+    html.light .bg-slate-900,
+    html.light .bg-slate-900\/90,
+    html.light .bg-slate-900\/80,
+    html.light .bg-slate-900\/70,
+    html.light .bg-slate-900\/60 { background-color: #f8fafc !important; }
+    html.light .bg-slate-800,
+    html.light .bg-slate-800\/90,
+    html.light .bg-slate-800\/80 { background-color: #e2e8f0 !important; }
+    html.light .hover\:bg-slate-700:hover,
+    html.light .hover\:bg-slate-800\/60:hover,
+    html.light .hover\:bg-slate-800\/40:hover { background-color: #cbd5e1 !important; }
+    html.light .border-slate-800,
+    html.light .border-slate-800\/80,
+    html.light .border-slate-800\/70,
+    html.light .border-slate-700,
+    html.light .border-slate-700\/80 { border-color: rgba(148, 163, 184, 0.42) !important; }
+    html.light input,
+    html.light select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light .text-amber-300,
+    html.light .text-amber-400 { color: #b45309 !important; }
+    html.light .text-emerald-400 { color: #047857 !important; }
+    html.light .text-sky-400,
+    html.light .text-sky-300 { color: #0369a1 !important; }
+    html.light .text-violet-400 { color: #6d28d9 !important; }
+    html.light .text-rose-400 { color: #be123c !important; }
+    html.light .bg-amber-500.text-slate-950,
+    html.light .bg-sky-500.text-slate-950,
+    html.light .bg-emerald-500.text-slate-950 { color: #0f172a !important; }
+    html.light ::-webkit-scrollbar-track { background: #e2e8f0; }
+    html.light ::-webkit-scrollbar-thumb { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Navigation & Auto-Refresh Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
+            <i data-lucide="trending-up" class="w-5 h-5 text-slate-950 stroke-[2.5]"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">Bullion &amp; Fuel Pulse</h1>
+              <span id="feedStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                <span id="feedStatusDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                <span id="feedStatusText">Refreshing...</span>
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 tabular-nums">
+              Refreshed: <span id="lastRefreshedTime" class="text-slate-200 font-medium">--</span>
+              <span class="mx-1.5 text-slate-600">•</span>
+              Opens/Refreshes: <span id="refreshCountDisplay" class="text-slate-300 font-medium">0</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="autoRefreshSelect" class="sr-only">Auto-refresh interval</label>
+          <select id="autoRefreshSelect" class="h-9 px-3 rounded-lg bg-slate-900 border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+            <option value="0">Refresh: On Open Only</option>
+            <option value="60000">Auto: Every 60s</option>
+            <option value="300000">Auto: Every 5m</option>
+          </select>
+
+          <button id="refreshBtn" type="button" class="h-9 px-3.5 rounded-lg bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-sm shadow-amber-500/20">
+            <i id="refreshIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Refresh Now</span>
+          </button>
+
+          <button id="fuelFeedBtn" type="button" class="h-9 px-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="radio" class="w-3.5 h-3.5 text-sky-400"></i>
+            <span>Fuel Feed</span>
+          </button>
+
+          <button id="manageCitiesBtn" type="button" class="h-9 px-3.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span>My Cities (<span id="trackedCountBadge">7</span>)</span>
+          </button>
+
+          <button id="themeToggleBtn" type="button" title="Toggle Light / Dark Theme" class="h-9 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i id="themeToggleIcon" data-lucide="sun" class="w-3.5 h-3.5 text-amber-400"></i>
+            <span id="themeToggleLabel" class="hidden sm:inline">Light</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Global Spot Ticker -->
+      <div class="mt-2.5 pt-2.5 border-t border-slate-800/70 flex flex-wrap items-center justify-between gap-x-6 gap-y-1.5 text-xs">
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 text-slate-400 tabular-nums">
+          <div class="flex items-center gap-1.5">
+            <span class="text-amber-400 font-semibold">XAU/USD</span>
+            <span id="spotXau" class="text-slate-100 font-medium">$3,771.22/oz</span>
+            <span id="spotXauDelta" class="text-slate-400 text-[11px]"></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-slate-300 font-semibold">XAG/USD</span>
+            <span id="spotXag" class="text-slate-100 font-medium">$45.34/oz</span>
+            <span id="spotXagDelta" class="text-slate-400 text-[11px]"></span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-emerald-400 font-semibold">USD/INR</span>
+            <span id="spotUsdInr" class="text-slate-100 font-medium">₹92.74</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] text-slate-400">Bullion Basis:</span>
+          <div class="inline-flex rounded-md bg-slate-900 p-0.5 border border-slate-800 text-[11px]">
+            <button type="button" data-basis="retail" class="basis-btn px-2 py-0.5 rounded font-semibold transition">Retail</button>
+            <button type="button" data-basis="bullion" class="basis-btn px-2 py-0.5 rounded font-semibold transition">Bullion Spot</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Particular Cities & Districts Autocomplete + Removable Chips -->
+    <section class="glass-card rounded-2xl p-4 space-y-3.5 relative z-20">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Particular Cities</span>
+          <span id="districtCountLabel" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-medium">785 Indian districts</span>
+          <span class="text-xs text-slate-400 hidden sm:inline">— click a chip to focus, ✕ to remove. Saved in localStorage.</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs">
+            <button type="button" data-karat="24K" class="karat-btn px-2.5 py-1 rounded-md font-semibold transition">24K</button>
+            <button type="button" data-karat="22K" class="karat-btn px-2.5 py-1 rounded-md font-semibold transition">22K</button>
+            <button type="button" data-karat="18K" class="karat-btn px-2.5 py-1 rounded-md font-semibold transition">18K</button>
+          </div>
+
+          <label for="goldUnitSelect" class="sr-only">Gold unit</label>
+          <select id="goldUnitSelect" class="h-8 px-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-medium text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+            <option value="10">Gold: 10g</option>
+            <option value="1">Gold: 1g</option>
+            <option value="8">Gold: 8g (Sovereign)</option>
+          </select>
+
+          <label for="silverUnitSelect" class="sr-only">Silver unit</label>
+          <select id="silverUnitSelect" class="h-8 px-2.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-medium text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40">
+            <option value="1000">Silver: 1 kg</option>
+            <option value="100">Silver: 100g</option>
+            <option value="10">Silver: 10g</option>
+            <option value="1">Silver: 1g</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- District Search & Add Input + Custom City Button -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="districtAddInput" type="text" autocomplete="off" placeholder="Type any of 785 districts (e.g. Pune (Maharashtra), Surat, Dhule) or a town..." class="w-full h-10 pl-10 pr-24 rounded-xl bg-slate-900/95 border border-slate-700/90 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500/60" />
+          <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 pointer-events-none hidden sm:inline">Enter to add</span>
+          <div id="districtDropdown" class="hidden absolute left-0 right-0 top-full mt-1.5 rounded-xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden max-h-72 overflow-y-auto z-40"></div>
+        </div>
+        <button id="openCustomCityBtn" type="button" class="h-10 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition shrink-0">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span>Add Custom City</span>
+        </button>
+      </div>
+
+      <!-- Removable Tracked District Chips -->
+      <div id="cityPillsContainer" class="flex flex-wrap items-center gap-2"></div>
+    </section>
+
+    <!-- Primary City 6 KPI Cards (Gold, Silver, Petrol, Diesel, CNG, LPG) -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Gold KPI -->
+      <div class="glass-card gold-glow rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-amber-400/90" id="kpiGoldLabel">Gold 24K (10g)</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="kpiGoldCity">Dhule, Maharashtra</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <i data-lucide="coins" class="w-4 h-4 text-amber-400"></i>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white tabular-nums" id="kpiGoldPrice">₹1,31,180</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="kpiGoldChange" class="inline-flex items-center gap-1 font-medium text-emerald-400">+₹160 (+0.12%)</span>
+            <span id="kpiGoldSub" class="text-slate-400 tabular-nums">₹13,118/g</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silver KPI -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-300" id="kpiSilverLabel">Silver 999 (1 kg)</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="kpiSilverCity">Dhule, Maharashtra</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-slate-400/15 border border-slate-400/30 flex items-center justify-center shrink-0">
+            <i data-lucide="sparkles" class="w-4 h-4 text-slate-200"></i>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white tabular-nums" id="kpiSilverPrice">₹1,75,000</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="kpiSilverChange" class="inline-flex items-center gap-1 font-medium text-emerald-400">+₹5,000 (+2.94%)</span>
+            <span id="kpiSilverSub" class="text-slate-400 tabular-nums">₹175/g</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Petrol KPI -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-sky-400">Petrol (1 Litre)</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="kpiPetrolCity">Dhule, Maharashtra</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center shrink-0">
+            <i data-lucide="fuel" class="w-4 h-4 text-sky-400"></i>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white tabular-nums" id="kpiPetrolPrice">₹112.19</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="kpiPetrolBadge" class="inline-flex items-center gap-1 font-medium text-slate-400">OMC 6 AM Rate</span>
+            <span id="kpiPetrolRank" class="text-sky-300 font-medium"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Diesel KPI -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Diesel (1 Litre)</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="kpiDieselCity">Dhule, Maharashtra</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+            <i data-lucide="droplet" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white tabular-nums" id="kpiDieselPrice">₹98.84</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="kpiDieselBadge" class="inline-flex items-center gap-1 font-medium text-slate-400">OMC 6 AM Rate</span>
+            <span id="kpiDieselRank" class="text-emerald-300 font-medium"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CNG KPI -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-violet-400">CNG (1 kg)</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="kpiCngCity">Dhule, Maharashtra</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center shrink-0">
+            <i data-lucide="wind" class="w-4 h-4 text-violet-400"></i>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white tabular-nums" id="kpiCngPrice">₹93.65</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="kpiCngBadge" class="inline-flex items-center gap-1 font-medium text-slate-400">City Gas Rate</span>
+            <span id="kpiCngRank" class="text-violet-300 font-medium"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LPG KPI -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-rose-400">Domestic LPG (14.2 kg)</p>
+            <p class="text-xs text-slate-400 mt-0.5" id="kpiLpgCity">Dhule, Maharashtra</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+            <i data-lucide="flame" class="w-4 h-4 text-rose-400"></i>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white tabular-nums" id="kpiLpgPrice">₹962.00</div>
+          <div class="mt-2 flex items-center justify-between text-xs">
+            <span id="kpiLpgBadge" class="inline-flex items-center gap-1 font-medium text-slate-400">Monthly OMC Rate</span>
+            <span id="kpiLpgRank" class="text-rose-300 font-medium"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- City-Wise Comparison Table -->
+    <section class="glass-card rounded-2xl overflow-hidden">
+      <div class="p-4 sm:p-5 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">Tracked Cities Comparison</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Click any row to set as Primary City, or update local pump &amp; gas rates.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="citySearchInput" type="text" placeholder="Filter tracked cities..." class="h-9 pl-8 pr-3 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50 w-44 sm:w-52" />
+          </div>
+          <label for="sortSelect" class="sr-only">Sort cities</label>
+          <select id="sortSelect" class="h-9 px-3 rounded-lg bg-slate-900 border border-slate-700/80 text-xs font-medium text-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+            <option value="default">Sort: Default</option>
+            <option value="name">Sort: City (A–Z)</option>
+            <option value="petrolAsc">Petrol: Low to High</option>
+            <option value="petrolDesc">Petrol: High to Low</option>
+            <option value="dieselAsc">Diesel: Low to High</option>
+            <option value="cngAsc">CNG: Low to High</option>
+            <option value="lpgAsc">LPG: Low to High</option>
+            <option value="goldAsc">Gold 24K: Low to High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800/80 bg-slate-900/50 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-4 sm:px-5">City</th>
+              <th class="py-3 px-3 text-right" id="thGold">Gold 24K (10g)</th>
+              <th class="py-3 px-3 text-right" id="thSilver">Silver (1 kg)</th>
+              <th class="py-3 px-3 text-right">Petrol (/L)</th>
+              <th class="py-3 px-3 text-right">Diesel (/L)</th>
+              <th class="py-3 px-3 text-right">CNG (/kg)</th>
+              <th class="py-3 px-3 text-right">LPG (14.2kg)</th>
+              <th class="py-3 px-4 sm:px-5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="cityTableBody" class="divide-y divide-slate-800/60 text-sm tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Charts Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- 10-Day Bullion Trend Chart -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">10-Day Bullion Trend</h2>
+            <p class="text-xs text-slate-400">01 Dec – 10 Dec 2026 India benchmark</p>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs">
+            <button type="button" data-trend="gold24" class="trend-tab px-2.5 py-1 rounded-md font-semibold transition">Gold 24K</button>
+            <button type="button" data-trend="gold22" class="trend-tab px-2.5 py-1 rounded-md font-semibold transition">Gold 22K</button>
+            <button type="button" data-trend="silver" class="trend-tab px-2.5 py-1 rounded-md font-semibold transition">Silver</button>
+          </div>
+        </div>
+        <div class="relative h-72">
+          <canvas id="bullionTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Tracked Cities Fuel Comparison Chart -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-white">City Fuel Rates Comparison</h2>
+            <p class="text-xs text-slate-400">Petrol (/L), Diesel (/L) &amp; CNG (/kg) across tracked cities</p>
+          </div>
+          <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">₹ / Unit</span>
+        </div>
+        <div class="relative h-72">
+          <canvas id="fuelCompareChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Cost Calculator -->
+    <section class="glass-card rounded-2xl p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-base font-bold text-white">Quick Cost Estimator</h2>
+          <p class="text-xs text-slate-400">Estimate jewellery/bullion bills, compare Petrol vs. Diesel vs. CNG trip costs, or convert 160+ world currencies live.</p>
+        </div>
+        <div class="inline-flex flex-wrap rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs gap-0.5">
+          <button type="button" id="calcTabBullion" class="px-3 py-1.5 rounded-md font-semibold transition">Gold / Silver Bill</button>
+          <button type="button" id="calcTabFuel" class="px-3 py-1.5 rounded-md font-semibold transition">Petrol vs Diesel vs CNG</button>
+          <button type="button" id="calcTabCurrency" class="px-3 py-1.5 rounded-md font-semibold transition">Currency Converter</button>
+        </div>
+      </div>
+
+      <!-- Bullion Calculator Panel -->
+      <div id="bullionCalcPanel" class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="calcBullionCity" class="block text-xs font-medium text-slate-300 mb-1.5">City</label>
+            <select id="calcBullionCity" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"></select>
+          </div>
+          <div>
+            <label for="calcMetalType" class="block text-xs font-medium text-slate-300 mb-1.5">Metal &amp; Purity</label>
+            <select id="calcMetalType" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50">
+              <option value="24K">Gold 24K (999)</option>
+              <option value="22K" selected>Gold 22K (916 Jewellery)</option>
+              <option value="18K">Gold 18K (750)</option>
+              <option value="SILVER">Silver 999</option>
+            </select>
+          </div>
+          <div>
+            <label for="calcWeightGrams" class="block text-xs font-medium text-slate-300 mb-1.5">Weight (grams)</label>
+            <input id="calcWeightGrams" type="number" min="0.1" step="0.5" value="10" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="calcMakingPct" class="block text-xs font-medium text-slate-300 mb-1.5">Making Charges (%)</label>
+            <input id="calcMakingPct" type="number" min="0" max="50" step="0.5" value="10" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-2 pt-1">
+            <input id="calcIncludeGst" type="checkbox" checked class="w-4 h-4 rounded accent-amber-500" />
+            <label for="calcIncludeGst" class="text-xs text-slate-300">Include 3% Indian GST on metal + making charges</label>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5 tabular-nums">
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Metal Value</span>
+            <span id="outMetalValue" class="text-slate-100 font-medium">₹0</span>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>Making Charges</span>
+            <span id="outMakingValue" class="text-slate-100 font-medium">₹0</span>
+          </div>
+          <div class="flex justify-between text-xs text-slate-400">
+            <span>GST (3%)</span>
+            <span id="outGstValue" class="text-slate-100 font-medium">₹0</span>
+          </div>
+          <div class="pt-2.5 border-t border-slate-800 flex justify-between items-baseline">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Estimated Total</span>
+            <span id="outBullionTotal" class="text-xl font-extrabold text-white">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fuel Calculator Panel (Petrol vs Diesel vs CNG) -->
+      <div id="fuelCalcPanel" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="calcFuelCity" class="block text-xs font-medium text-slate-300 mb-1.5">City</label>
+              <select id="calcFuelCity" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"></select>
+            </div>
+            <div>
+              <label for="calcFuelType" class="block text-xs font-medium text-slate-300 mb-1.5">Selected Fuel Type</label>
+              <select id="calcFuelType" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50">
+                <option value="petrol">Petrol (₹/L)</option>
+                <option value="diesel">Diesel (₹/L)</option>
+                <option value="cng">CNG (₹/kg)</option>
+              </select>
+            </div>
+            <div>
+              <label for="calcDistanceKm" class="block text-xs font-medium text-slate-300 mb-1.5">Trip Distance (km)</label>
+              <input id="calcDistanceKm" type="number" min="1" step="1" value="100" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+            </div>
+            <div>
+              <label for="calcMileage" class="block text-xs font-medium text-slate-300 mb-1.5">Your Vehicle Mileage (<span id="mileageUnitLabel">km/L</span>)</label>
+              <input id="calcMileage" type="number" min="1" step="0.5" value="18" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5 tabular-nums">
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>City Fuel Rate</span>
+              <span id="outFuelRate" class="text-slate-100 font-medium">₹0/L</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Fuel Needed</span>
+              <span id="outFuelLitres" class="text-slate-100 font-medium">0 L</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Cost per km</span>
+              <span id="outCostPerKm" class="text-slate-100 font-medium">₹0/km</span>
+            </div>
+            <div class="pt-2.5 border-t border-slate-800 flex justify-between items-baseline">
+              <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Total Trip Fuel</span>
+              <span id="outFuelTotal" class="text-xl font-extrabold text-white">₹0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3-Way Running Cost Comparator -->
+        <div class="pt-4 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">3-Way Running Cost Comparison (Same Trip Distance)</h3>
+            <span class="text-[11px] text-slate-400">Benchmarked at typical car mileages: Petrol 18 km/L • Diesel 22 km/L • CNG 26 km/kg</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 tabular-nums">
+            <div class="rounded-xl bg-slate-900/70 border border-sky-500/25 p-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-sky-400">Petrol (18 km/L)</span>
+                <span id="cmpPetrolPerKm" class="text-slate-300 font-medium">₹0/km</span>
+              </div>
+              <div id="cmpPetrolTotal" class="text-lg font-bold text-white mt-1.5">₹0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/70 border border-emerald-500/25 p-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-emerald-400">Diesel (22 km/L)</span>
+                <span id="cmpDieselPerKm" class="text-slate-300 font-medium">₹0/km</span>
+              </div>
+              <div id="cmpDieselTotal" class="text-lg font-bold text-white mt-1.5">₹0</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/70 border border-violet-500/35 p-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-violet-400">CNG (26 km/kg)</span>
+                <span id="cmpCngPerKm" class="text-slate-300 font-medium">₹0/km</span>
+              </div>
+              <div class="flex items-baseline justify-between mt-1.5">
+                <span id="cmpCngTotal" class="text-lg font-bold text-white">₹0</span>
+                <span id="cmpCngSavings" class="text-[11px] font-semibold text-emerald-400"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Currency Converter Panel -->
+      <div id="currencyCalcPanel" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+          <div class="lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+              <div class="sm:col-span-4">
+                <label for="calcFxAmount" class="block text-xs font-medium text-slate-300 mb-1.5">Amount</label>
+                <input id="calcFxAmount" type="number" min="0" step="any" value="100" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/50" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="calcFxFrom" class="block text-xs font-medium text-slate-300 mb-1.5">From</label>
+                <select id="calcFxFrom" class="w-full h-10 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"></select>
+              </div>
+              <div class="sm:col-span-2 flex justify-center">
+                <button type="button" id="calcFxSwapBtn" title="Swap currencies" class="h-10 w-full sm:w-10 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400 inline-flex items-center justify-center transition">
+                  <i data-lucide="arrow-left-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="sm:col-span-3">
+                <label for="calcFxTo" class="block text-xs font-medium text-slate-300 mb-1.5">To</label>
+                <select id="calcFxTo" class="w-full h-10 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/50"></select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-slate-400">Quick amount:</span>
+              <button type="button" data-fx-amt="1" class="fx-amt-btn px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">1</button>
+              <button type="button" data-fx-amt="100" class="fx-amt-btn px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">100</button>
+              <button type="button" data-fx-amt="1000" class="fx-amt-btn px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">1,000</button>
+              <button type="button" data-fx-amt="10000" class="fx-amt-btn px-2.5 py-1 rounded-md bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">10,000</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-2.5 tabular-nums">
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Exchange Rate</span>
+              <span id="outFxUnitRate" class="text-slate-100 font-medium">1 USD = 92.74 INR</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>Inverse Rate</span>
+              <span id="outFxInverseRate" class="text-slate-100 font-medium">1 INR = 0.0108 USD</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-400">
+              <span>FX Feed</span>
+              <span id="outFxFeedBadge" class="text-emerald-400 font-medium">Live FX</span>
+            </div>
+            <div class="pt-2.5 border-t border-slate-800 flex justify-between items-baseline gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Converted</span>
+              <span id="outFxResult" class="text-xl font-extrabold text-white text-right">₹9,274.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-slate-800/80">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Live Major Currencies to INR (Click any pair to convert)</h3>
+            <span id="fxPairCountNote" class="text-[11px] text-slate-400">Auto-synced with open.er-api.com</span>
+          </div>
+          <div id="fxQuickPairsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 tabular-nums"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Purchasing Power Slider: What Does ₹X Buy Today? -->
+    <section class="glass-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-bold text-white">What Does <span id="buyPowerTitleAmt" class="text-amber-400 tabular-nums">₹5,000</span> Buy Today?</h2>
+          <p class="text-xs text-slate-400">Slide or type any rupee amount to see live buying power in <span id="buyPowerCityLabel" class="text-slate-200 font-medium">Dhule (Maharashtra)</span>.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" data-buy-amt="500" class="buy-preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">₹500</button>
+          <button type="button" data-buy-amt="2000" class="buy-preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">₹2,000</button>
+          <button type="button" data-buy-amt="5000" class="buy-preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">₹5,000</button>
+          <button type="button" data-buy-amt="25000" class="buy-preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">₹25,000</button>
+          <button type="button" data-buy-amt="100000" class="buy-preset-btn px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-medium transition">₹1,00,000</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="flex-1">
+          <label for="buyPowerSlider" class="sr-only">Rupee amount slider</label>
+          <input id="buyPowerSlider" type="range" min="100" max="100000" step="100" value="5000" class="w-full accent-amber-500 cursor-pointer" />
+        </div>
+        <div class="w-full sm:w-40 relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400">₹</span>
+          <input id="buyPowerInput" type="number" min="1" step="100" value="5000" class="w-full h-9 pl-7 pr-3 rounded-lg bg-slate-900 border border-slate-700 text-sm font-bold text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 tabular-nums">
+        <div class="rounded-xl bg-slate-900/70 border border-sky-500/25 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Petrol</div>
+          <div id="bpPetrolQty" class="text-lg font-extrabold text-white mt-1">0.00 L</div>
+          <div id="bpPetrolSub" class="text-[11px] text-slate-400 mt-0.5">@ ₹0/L</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-emerald-500/25 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Diesel</div>
+          <div id="bpDieselQty" class="text-lg font-extrabold text-white mt-1">0.00 L</div>
+          <div id="bpDieselSub" class="text-[11px] text-slate-400 mt-0.5">@ ₹0/L</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-violet-500/25 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-violet-400">CNG</div>
+          <div id="bpCngQty" class="text-lg font-extrabold text-white mt-1">0.00 kg</div>
+          <div id="bpCngSub" class="text-[11px] text-slate-400 mt-0.5">@ ₹0/kg</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-amber-500/25 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-400">Gold 24K</div>
+          <div id="bpGoldQty" class="text-lg font-extrabold text-white mt-1">0.000 g</div>
+          <div id="bpGoldSub" class="text-[11px] text-slate-400 mt-0.5">22K: 0.000 g</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-slate-500/30 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-300">Silver 999</div>
+          <div id="bpSilverQty" class="text-lg font-extrabold text-white mt-1">0.0 g</div>
+          <div id="bpSilverSub" class="text-[11px] text-slate-400 mt-0.5">@ ₹0/g</div>
+        </div>
+        <div class="rounded-xl bg-slate-900/70 border border-teal-500/25 p-3">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">USD / EUR</div>
+          <div id="bpUsdQty" class="text-lg font-extrabold text-white mt-1">$0.00</div>
+          <div id="bpEurSub" class="text-[11px] text-slate-400 mt-0.5">€0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 2-Column Hub: City vs. City Duel + All-India Leaderboard -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- City vs. City Duel -->
+      <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold text-white">City vs. City Duel</h2>
+              <p class="text-xs text-slate-400">Head-to-head fuel &amp; full-tank savings comparison.</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-300">
+              <span>Tank:</span>
+              <input id="duelTankLitres" type="range" min="10" max="70" step="5" value="45" class="w-20 accent-sky-500 cursor-pointer" />
+              <span id="duelTankLabel" class="font-bold text-sky-400 tabular-nums">45 L</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-11 gap-2 items-center">
+            <select id="duelCityA" class="col-span-5 h-9 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"></select>
+            <button type="button" id="duelSwapBtn" title="Swap cities" class="col-span-1 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 inline-flex items-center justify-center transition">
+              <i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i>
+            </button>
+            <select id="duelCityB" class="col-span-5 h-9 px-2.5 rounded-lg bg-slate-900 border border-slate-700 text-xs font-medium text-white focus:outline-none focus:ring-2 focus:ring-sky-500/50"></select>
+          </div>
+
+          <div id="duelVerdictBanner" class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2.5 text-xs text-emerald-300 font-medium">
+            Comparing full-tank costs...
+          </div>
+
+          <div id="duelRows" class="divide-y divide-slate-800/70 text-xs tabular-nums"></div>
+        </div>
+      </div>
+
+      <!-- Cheapest vs. Costliest in India Leaderboard -->
+      <div class="glass-card rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">India Price Leaderboard</h2>
+            <p id="lbSubtitle" class="text-xs text-slate-400">Cheapest vs. costliest districts across India (click any to focus).</p>
+          </div>
+          <div class="inline-flex flex-wrap rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs gap-0.5">
+            <button type="button" data-lb-fuel="petrol" class="lb-fuel-btn px-2.5 py-1 rounded-md font-semibold transition">Petrol</button>
+            <button type="button" data-lb-fuel="diesel" class="lb-fuel-btn px-2.5 py-1 rounded-md font-semibold transition">Diesel</button>
+            <button type="button" data-lb-fuel="cng" class="lb-fuel-btn px-2.5 py-1 rounded-md font-semibold transition">CNG</button>
+            <button type="button" data-lb-fuel="gold24" class="lb-fuel-btn px-2.5 py-1 rounded-md font-semibold transition">Gold 24K</button>
+            <button type="button" data-lb-fuel="silverKg" class="lb-fuel-btn px-2.5 py-1 rounded-md font-semibold transition">Silver</button>
+          </div>
+        </div>
+
+        <div id="lbUniformNote" class="hidden rounded-xl bg-slate-900/70 border border-slate-700/80 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Uniform National Rate Across India</div>
+              <p class="text-xs text-slate-400 mt-0.5">Silver carries a flat 3% GST nationwide, so retail benchmarks quote the same base rate across Indian cities (minor local jeweller premiums may apply).</p>
+            </div>
+            <div id="lbUniformPrice" class="text-xl font-extrabold text-white tabular-nums">₹0/kg</div>
+          </div>
+          <div id="lbHubButtons" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div id="lbSplitGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 tabular-nums">
+          <div class="rounded-xl bg-slate-900/70 border border-emerald-500/25 p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider">Top 5 Cheapest</span>
+              <span class="text-[10px] text-slate-400">Lowest ₹</span>
+            </div>
+            <div id="lbCheapestList" class="space-y-1.5"></div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/70 border border-rose-500/25 p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">Top 5 Costliest</span>
+              <span class="text-[10px] text-slate-400">Highest ₹</span>
+            </div>
+            <div id="lbCostliestList" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-2 pb-6 text-center text-xs text-slate-500">
+      Bullion rates auto-refresh on every page open using live international spot feeds (Gold API &amp; Open ER-API). Switch between Retail (Groww/GoodReturns) and Bullion Spot (Zaveri Bazar) in the header. Fuel, CNG &amp; 14.2 kg LPG rates reflect verified Dec 10, 2026 OMC prices and can be edited locally anytime.
+    </footer>
+  </main>
+
+  <!-- Manage Cities Modal (22 Major Indian Cities + Search + Region Filter) -->
+  <div id="citiesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl border border-slate-700/80">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Select Your Interested Indian Cities</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Browse or search all 785 Indian districts across 36 states &amp; UTs. Your selection persists in localStorage.</p>
+        </div>
+        <button id="closeCitiesModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="px-4 sm:px-5 pt-4 space-y-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="modalCitySearchInput" type="text" placeholder="Search city or state (e.g. Surat, Dhule, Jalgaon, Nashik)..." class="w-full h-9 pl-8 pr-3 rounded-lg bg-slate-900 border border-slate-700/80 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+        <div id="regionFilterBar" class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button type="button" data-region="All" class="region-btn px-2.5 py-1 rounded-full font-semibold transition">All States</button>
+          <button type="button" data-region="Maharashtra" class="region-btn px-2.5 py-1 rounded-full font-semibold transition">Maharashtra</button>
+          <button type="button" data-region="Gujarat" class="region-btn px-2.5 py-1 rounded-full font-semibold transition">Gujarat</button>
+          <button type="button" data-region="North" class="region-btn px-2.5 py-1 rounded-full font-semibold transition">North &amp; Central</button>
+          <button type="button" data-region="South" class="region-btn px-2.5 py-1 rounded-full font-semibold transition">South</button>
+          <button type="button" data-region="East" class="region-btn px-2.5 py-1 rounded-full font-semibold transition">East</button>
+        </div>
+      </div>
+
+      <div id="citiesChecklist" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto"></div>
+
+      <div class="p-4 border-t border-slate-800 bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <button id="selectAllCitiesBtn" type="button" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition">Select Major 22</button>
+          <button id="presetWestBtn" type="button" class="text-xs font-medium text-sky-400 hover:text-sky-300 transition">Surat + Khandesh + Metro Preset</button>
+        </div>
+        <button id="doneCitiesModalBtn" type="button" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Local Fuel, CNG & LPG Rate Modal -->
+  <div id="editFuelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-700/80">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Update Local Fuel &amp; Gas Rates</h3>
+          <p id="editFuelCityTitle" class="text-xs text-slate-400 mt-0.5">Dhule, Maharashtra</p>
+        </div>
+        <button id="closeEditFuelBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="editFuelForm" class="p-4 sm:p-5 space-y-4">
+        <input type="hidden" id="editFuelCityId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="editPetrolInput" class="block text-xs font-medium text-slate-300 mb-1.5">Petrol (₹/Litre)</label>
+            <input id="editPetrolInput" type="number" step="0.01" min="1" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="editDieselInput" class="block text-xs font-medium text-slate-300 mb-1.5">Diesel (₹/Litre)</label>
+            <input id="editDieselInput" type="number" step="0.01" min="1" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="editCngInput" class="block text-xs font-medium text-slate-300 mb-1.5">CNG (₹/kg)</label>
+            <input id="editCngInput" type="number" step="0.01" min="1" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="editLpgInput" class="block text-xs font-medium text-slate-300 mb-1.5">LPG 14.2 kg (₹)</label>
+            <input id="editLpgInput" type="number" step="0.5" min="100" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button id="resetFuelCityBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-rose-400 transition">Reset to Verified Rate</button>
+          <div class="flex items-center gap-2">
+            <button id="cancelEditFuelBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Save Rates</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Custom City / Town Modal -->
+  <div id="customCityModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl border border-slate-700/80">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Add Custom City or Town</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Add any smaller town (e.g. Shirpur) or city to compare side by side.</p>
+        </div>
+        <button id="closeCustomCityBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="customCityForm" class="p-4 sm:p-5 space-y-3.5">
+        <div>
+          <label for="customCityName" class="block text-xs font-medium text-slate-300 mb-1.5">City / Town Name</label>
+          <input id="customCityName" type="text" required placeholder="e.g. Shirpur, Lonavala, Dubai" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+        <div>
+          <label for="customCityStateSelect" class="block text-xs font-medium text-slate-300 mb-1.5">State / Region (prefills fuel defaults)</label>
+          <select id="customCityStateSelect" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"></select>
+        </div>
+        <div id="customOtherRegionWrap" class="hidden">
+          <label for="customOtherRegionInput" class="block text-xs font-medium text-slate-300 mb-1.5">Custom Region / Country Label</label>
+          <input id="customOtherRegionInput" type="text" placeholder="e.g. UAE, UK, USA" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="customPetrolInput" class="block text-xs font-medium text-slate-300 mb-1.5">Petrol (₹/Litre)</label>
+            <input id="customPetrolInput" type="number" step="0.01" min="1" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="customDieselInput" class="block text-xs font-medium text-slate-300 mb-1.5">Diesel (₹/Litre)</label>
+            <input id="customDieselInput" type="number" step="0.01" min="1" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="customCngInput" class="block text-xs font-medium text-slate-300 mb-1.5">CNG (₹/kg)</label>
+            <input id="customCngInput" type="number" step="0.01" min="1" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+          <div>
+            <label for="customLpgInput" class="block text-xs font-medium text-slate-300 mb-1.5">LPG 14.2 kg (₹)</label>
+            <input id="customLpgInput" type="number" step="0.5" min="100" required class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500/50" />
+          </div>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button id="cancelCustomCityBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Add &amp; Track City</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Fuel Feed Settings Modal -->
+  <div id="fuelFeedModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl border border-slate-700/80">
+      <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">Live Fuel JSON Feed Settings</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Auto-pulls your daily GitHub Actions <code class="text-sky-300">fuel.json</code> every time you open this page.</p>
+        </div>
+        <button id="closeFuelFeedBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="fuelFeedForm" class="p-4 sm:p-5 space-y-4">
+        <div>
+          <label for="fuelFeedUrlInput" class="block text-xs font-medium text-slate-300 mb-1.5">Public HTTPS JSON Feed URL</label>
+          <input id="fuelFeedUrlInput" type="url" placeholder="https://raw.githubusercontent.com/HeisenBerg0718/my-fuel-prices/main/fuel.json" class="w-full h-10 px-3 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/50" />
+          <p id="fuelFeedStatusLine" class="mt-1.5 text-[11px] text-slate-400">Status: Waiting for fuel.json to be published in your repo.</p>
+        </div>
+        <div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-[11px] text-slate-400 space-y-1">
+          <div class="font-semibold text-slate-200">Expected JSON format:</div>
+          <pre class="overflow-x-auto text-[10px] text-sky-300/90 leading-relaxed">{
+  "updatedAt": "2026-12-10T06:30:00+05:30",
+  "cities": {
+    "dhule|maharashtra": { "petrol": 112.19, "diesel": 98.84, "cng": 93.65, "lpg": 962.0 }
+  }
+}</pre>
+        </div>
+        <div class="pt-1 flex items-center justify-between gap-2">
+          <button id="clearFuelFeedBtn" type="button" class="text-xs font-medium text-slate-400 hover:text-rose-400 transition">Disable Feed</button>
+          <div class="flex items-center gap-2">
+            <button id="cancelFuelFeedBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition">Save &amp; Sync Now</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 shadow-xl text-xs font-medium text-slate-100 flex items-center gap-2">
+      <span id="toastDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Prices updated</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Grounded Reference Data (Verified Dec 10, 2026) ---
+      const REF_SPOT = {
+        xauUsd: 3771.22,
+        xagUsd: 45.34,
+        usdInr: 92.74
+      };
+
+      // Bullion Spot (All India Bullion / Zaveri Bazar Dec 10) vs Retail (Groww/GoodReturns Dec 10)
+      const BASIS_MULT = {
+        retail: { gold: 1, silver: 1 },
+        bullion: { gold: 132493 / 131180, silver: 161791 / 175000 }
+      };
+
+      const STATE_BENCHMARKS = {"Andhra Pradesh":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":117.73,"diesel":105.2,"cng":103.81,"lpg":968.0},"Arunachal Pradesh":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":99.69,"diesel":87.32,"cng":95.0,"lpg":968.0},"Assam":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":106.76,"diesel":97.23,"cng":93.02,"lpg":968.0},"Bihar":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":115.06,"diesel":99.36,"cng":98.9,"lpg":1031.5},"Chhattisgarh":{"region":"North","gold24":131180,"gold22":120250,"gold18":98390,"petrol":109.73,"diesel":101.32,"cng":98.0,"lpg":965.0},"Goa":{"region":"Maharashtra","gold24":131180,"gold22":120250,"gold18":98390,"petrol":104.13,"diesel":95.88,"cng":101.33,"lpg":945.0},"Gujarat":{"region":"Gujarat","gold24":131230,"gold22":120290,"gold18":98420,"petrol":102.15,"diesel":98.15,"cng":93.04,"lpg":949.0},"Haryana":{"region":"North","gold24":131230,"gold22":120400,"gold18":98540,"petrol":103.32,"diesel":96.01,"cng":98.06,"lpg":950.5},"Himachal Pradesh":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":108.64,"diesel":95.28,"cng":109.79,"lpg":955.0},"Jharkhand":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":105.43,"diesel":101.31,"cng":101.11,"lpg":995.0},"Karnataka":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":111.79,"diesel":99.56,"cng":99.45,"lpg":944.5},"Kerala":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":113.74,"diesel":104.4,"cng":103.71,"lpg":951.0},"Madhya Pradesh":{"region":"North","gold24":131180,"gold22":120250,"gold18":98390,"petrol":115.61,"diesel":100.65,"cng":104.0,"lpg":947.5},"Maharashtra":{"region":"Maharashtra","gold24":131180,"gold22":120250,"gold18":98390,"petrol":111.78,"diesel":98.48,"cng":101.5,"lpg":950.5},"Manipur":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":106.87,"diesel":92.59,"cng":95.0,"lpg":975.0},"Meghalaya":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":101.92,"diesel":94.13,"cng":95.0,"lpg":970.0},"Mizoram":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":106.81,"diesel":95.16,"cng":95.0,"lpg":975.0},"Nagaland":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":103.67,"diesel":96.18,"cng":95.0,"lpg":975.0},"Odisha":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":110.32,"diesel":100.68,"cng":97.7,"lpg":968.0},"Punjab":{"region":"North","gold24":131330,"gold22":120390,"gold18":98500,"petrol":105.56,"diesel":95.47,"cng":96.0,"lpg":945.0},"Rajasthan":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":112.31,"diesel":98.25,"cng":103.5,"lpg":945.5},"Sikkim":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":110.95,"diesel":97.7,"cng":98.0,"lpg":975.0},"Tamil Nadu":{"region":"South","gold24":131180,"gold22":120250,"gold18":98350,"petrol":108.95,"diesel":99.55,"cng":101.5,"lpg":957.5},"Telangana":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":117.06,"diesel":104.23,"cng":115.0,"lpg":994.0},"Tripura":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":96.7,"diesel":93.85,"cng":93.0,"lpg":975.0},"Uttar Pradesh":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":101.67,"diesel":95.71,"cng":97.59,"lpg":979.5},"Uttarakhand":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":102.16,"diesel":95.05,"cng":97.0,"lpg":960.0},"West Bengal":{"region":"East","gold24":131180,"gold22":120250,"gold18":98390,"petrol":114.28,"diesel":99.82,"cng":103.0,"lpg":968.0},"Andaman and Nicobar Islands":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":88.66,"diesel":84.56,"cng":95.0,"lpg":990.0},"Chandigarh":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":101.54,"diesel":89.47,"cng":99.0,"lpg":922.5},"Dadra and Nagar Haveli and Daman and Diu":{"region":"Gujarat","gold24":131230,"gold22":120290,"gold18":98420,"petrol":99.9,"diesel":95.33,"cng":99.0,"lpg":948.0},"Delhi":{"region":"North","gold24":131230,"gold22":120400,"gold18":98540,"petrol":102.12,"diesel":95.2,"cng":86.98,"lpg":942.0},"Jammu and Kashmir":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":106.35,"diesel":92.81,"cng":105.9,"lpg":970.0},"Ladakh":{"region":"North","gold24":131230,"gold22":120290,"gold18":98420,"petrol":107.0,"diesel":94.73,"cng":105.9,"lpg":985.0},"Lakshadweep":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":110.0,"diesel":102.8,"cng":100.0,"lpg":980.0},"Puducherry":{"region":"South","gold24":131180,"gold22":120250,"gold18":98390,"petrol":103.37,"diesel":93.79,"cng":87.5,"lpg":955.0}};
+      const DISTRICT_OVERRIDES = {"dhule|maharashtra":{"petrol":112.19,"diesel":98.84,"cng":93.65,"lpg":962.0},"jalgaon|maharashtra":{"petrol":112.6,"diesel":98.47,"cng":101.6,"lpg":947.5},"nashik|maharashtra":{"petrol":112.24,"diesel":98.89,"cng":98.5,"lpg":945.5},"mumbai|maharashtra":{"petrol":103.54,"diesel":97.83,"cng":91.5,"lpg":941.5},"mumbai suburban|maharashtra":{"petrol":103.54,"diesel":97.83,"cng":91.5,"lpg":941.5},"pune|maharashtra":{"petrol":111.9,"diesel":98.55,"cng":101.5,"lpg":945.0},"nagpur|maharashtra":{"petrol":111.72,"diesel":98.38,"cng":88.9,"lpg":993.5},"chhatrapati sambhajinagar|maharashtra":{"petrol":112.08,"diesel":98.72,"cng":105.36,"lpg":950.5,"alias":"Aurangabad"},"ahilyanagar|maharashtra":{"petrol":112.41,"diesel":98.48,"cng":101.5,"lpg":955.5,"alias":"Ahmednagar Ahmadnagar"},"thane|maharashtra":{"petrol":111.31,"diesel":97.97,"cng":89.75,"lpg":941.5},"palghar|maharashtra":{"petrol":112.04,"diesel":98.66,"cng":89.75,"lpg":953.5},"nandurbar|maharashtra":{"petrol":112.48,"diesel":99.28,"cng":108.09,"lpg":964.5},"akola|maharashtra":{"petrol":111.78,"diesel":98.48,"cng":110.48,"lpg":962.0},"amravati|maharashtra":{"petrol":111.97,"diesel":98.64,"cng":110.73,"lpg":975.5},"satara|maharashtra":{"petrol":111.9,"diesel":98.53,"cng":101.5,"lpg":946.5},"ratnagiri|maharashtra":{"petrol":112.5,"diesel":99.83,"cng":105.0,"lpg":956.5},"kolhapur|maharashtra":{"petrol":112.1,"diesel":99.23,"cng":101.5,"lpg":944.5},"chandrapur|maharashtra":{"petrol":112.58,"diesel":98.86,"cng":106.0,"lpg":990.5},"dharashiv|maharashtra":{"petrol":112.45,"diesel":99.65,"cng":105.36,"lpg":966.5,"alias":"Osmanabad"},"surat|gujarat":{"petrol":101.7,"diesel":97.95,"cng":93.76,"lpg":947.5},"ahmedabad|gujarat":{"petrol":101.83,"diesel":98.15,"cng":100.77,"lpg":949.0},"vadodara|gujarat":{"petrol":101.8,"diesel":97.57,"cng":93.04,"lpg":948.0},"bharuch|gujarat":{"petrol":102.15,"diesel":98.73,"cng":93.76,"lpg":948.0},"valsad|gujarat":{"petrol":102.15,"diesel":98.6,"cng":93.76,"lpg":961.0},"tapi|gujarat":{"petrol":102.15,"diesel":98.47,"cng":93.76,"lpg":961.5},"navsari|gujarat":{"petrol":102.15,"diesel":98.55,"cng":101.35,"lpg":950.5},"bhavnagar|gujarat":{"petrol":102.31,"diesel":99.53,"cng":93.76,"lpg":950.0},"new delhi|delhi":{"petrol":102.12,"diesel":95.2,"cng":86.98,"lpg":942.0,"alias":"Delhi"},"gurugram|haryana":{"petrol":102.97,"diesel":95.64,"cng":92.01,"lpg":950.5,"alias":"Gurgaon"},"gautam buddha nagar (noida)|uttar pradesh":{"petrol":101.96,"diesel":95.44,"cng":97.59,"lpg":939.5,"alias":"Noida"},"jaipur|rajasthan":{"petrol":112.31,"diesel":98.25,"cng":103.5,"lpg":945.5},"lucknow|uttar pradesh":{"petrol":102.76,"diesel":95.71,"cng":110.0,"lpg":979.5},"chandigarh|chandigarh":{"petrol":101.54,"diesel":89.47,"cng":99.0,"lpg":922.5},"bhopal|madhya pradesh":{"petrol":114.36,"diesel":99.48,"cng":98.0,"lpg":947.5},"indore|madhya pradesh":{"petrol":114.5,"diesel":99.7,"cng":99.0,"lpg":947.5},"bengaluru|karnataka":{"petrol":110.93,"diesel":99.56,"cng":99.0,"lpg":944.5,"alias":"Bangalore"},"chennai|tamil nadu":{"petrol":107.74,"diesel":99.55,"cng":101.5,"lpg":957.5},"hyderabad|telangana":{"petrol":115.73,"diesel":104.23,"cng":115.0,"lpg":994.0},"thiruvananthapuram|kerala":{"petrol":115.49,"diesel":104.4,"cng":103.71,"lpg":951.0,"alias":"Trivandrum"},"kolkata|west bengal":{"petrol":113.51,"diesel":99.82,"cng":103.0,"lpg":968.0},"patna|bihar":{"petrol":113.37,"diesel":99.36,"cng":94.0,"lpg":1031.5}};
+      const STATE_DISTRICTS = {"Andhra Pradesh":["Alluri Sitharama Raju","Anakapalli","Ananthapuramu","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],"Arunachal Pradesh":["Anjaw","Bichom","Changlang","Dibang Valley","East Kameng","East Siang","Kamle","Keyi Panyor","Kra Daadi","Kurung Kumey","Lepa Rada","Lohit","Longding","Lower Dibang Valley","Lower Siang","Lower Subansiri","Namsai","Pakke-Kessang","Papum Pare","Shi Yomi","Siang","Tawang","Tirap","Upper Siang","Upper Subansiri","West Kameng","West Siang"],"Assam":["Bajali","Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metropolitan","Karbi Anglong","Karimganj","Kokrajhar","Lakhimpur","Majuli","Morigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara-Mankachar","Tamulpur","Tinsukia","Udalguri","West Karbi Anglong"],"Bihar":["Araria","Arwal","Aurangabad (Bihar)","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","East Champaran","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Purnia","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali","West Champaran"],"Chhattisgarh":["Balod","Baloda Bazar","Balrampur (Chhattisgarh)","Bastar","Bemetara","Bijapur (Chhattisgarh)","Bilaspur (Chhattisgarh)","Dantewada","Dhamtari","Durg","Gariaband","Gaurela-Pendra-Marwahi","Janjgir-Champa","Jashpur","Kabirdham","Kanker","Khairagarh-Chhuikhadan-Gandai","Kondagaon","Korba","Koriya","Mahasamund","Manendragarh-Chirmiri-Bharatpur","Mohla-Manpur-Ambagarh Chowki","Mungeli","Narayanpur","Raigarh","Raipur","Rajnandgaon","Sakti","Sarangarh-Bilaigarh","Sukma","Surajpur","Surguja"],"Goa":["North Goa","South Goa"],"Gujarat":["Ahmedabad","Amreli","Anand","Aravalli","Banaskantha","Bharuch","Bhavnagar","Botad","Chhota Udaipur","Dahod","Dang","Devbhoomi Dwarka","Gandhinagar","Gir Somnath","Jamnagar","Junagadh","Kheda","Kutch","Mahisagar","Mehsana","Morbi","Narmada","Navsari","Panchmahal","Patan","Porbandar","Rajkot","Sabarkantha","Surat","Surendranagar","Tapi","Vadodara","Valsad"],"Haryana":["Ambala","Bhiwani","Charkhi Dadri","Faridabad","Fatehabad","Gurugram","Hisar","Jhajjar","Jind","Kaithal","Karnal","Kurukshetra","Mahendragarh","Nuh","Palwal","Panchkula","Panipat","Rewari","Rohtak","Sirsa","Sonipat","Yamunanagar"],"Himachal Pradesh":["Bilaspur (HP)","Chamba","Hamirpur (HP)","Kangra","Kinnaur","Kullu","Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"],"Jharkhand":["Bokaro","Chatra","Deoghar","Dhanbad","Dumka","East Singhbhum","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamtara","Khunti","Koderma","Latehar","Lohardaga","Pakur","Palamu","Ramgarh","Ranchi","Sahibganj","Seraikela Kharsawan","Simdega","West Singhbhum"],"Karnataka":["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru","Bidar","Chamarajanagar","Chikkaballapur","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Ramanagara","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"],"Kerala":["Alappuzha","Ernakulam","Idukki","Kannur","Kasaragod","Kollam","Kottayam","Kozhikode","Malappuram","Palakkad","Pathanamthitta","Thiruvananthapuram","Thrissur","Wayanad"],"Madhya Pradesh":["Agar Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Indore","Jabalpur","Jhabua","Katni","Khandwa","Khargone","Maihar","Mandla","Mandsaur","Mauganj","Morena","Narmadapuram","Narsinghpur","Neemuch","Niwari","Pandhurna","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"],"Maharashtra":["Ahilyanagar","Akola","Amravati","Beed","Bhandara","Buldhana","Chandrapur","Chhatrapati Sambhajinagar","Dharashiv","Dhule","Gadchiroli","Gondia","Hingoli","Jalgaon","Jalna","Kolhapur","Latur","Mumbai","Mumbai Suburban","Nagpur","Nanded","Nandurbar","Nashik","Palghar","Parbhani","Pune","Raigad","Ratnagiri","Sangli","Satara","Sindhudurg","Solapur","Thane","Wardha","Washim","Yavatmal"],"Manipur":["Bishnupur","Chandel","Churachandpur","Imphal East","Imphal West","Jiribam","Kakching","Kamjong","Kangpokpi","Noney","Pherzawl","Senapati","Tamenglong","Tengnoupal","Thoubal","Ukhrul"],"Meghalaya":["East Garo Hills","East Jaintia Hills","East Khasi Hills","Eastern West Khasi Hills","North Garo Hills","Ri Bhoi","South Garo Hills","South West Garo Hills","South West Khasi Hills","West Garo Hills","West Jaintia Hills","West Khasi Hills"],"Mizoram":["Aizawl","Champhai","Hnahthial","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saiha","Saitual","Serchhip"],"Nagaland":["Chumoukedima","Dimapur","Kiphire","Kohima","Longleng","Mokokchung","Mon","Niuland","Noklak","Peren","Phek","Shamator","Tseminyu","Tuensang","Wokha","Zunheboto"],"Odisha":["Angul","Balangir","Balasore","Bargarh","Bhadrak","Boudh","Cuttack","Deogarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghpur","Jajpur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Kendujhar","Khordha","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Subarnapur","Sundargarh"],"Punjab":["Amritsar","Barnala","Bathinda","Faridkot","Fatehgarh Sahib","Fazilka","Ferozepur","Gurdaspur","Hoshiarpur","Jalandhar","Kapurthala","Ludhiana","Malerkotla","Mansa","Moga","Pathankot","Patiala","Rupnagar","Sahibzada Ajit Singh Nagar","Sangrur","Shahid Bhagat Singh Nagar","Sri Muktsar Sahib","Tarn Taran"],"Rajasthan":["Ajmer","Alwar","Anupgarh","Balotra","Banswara","Baran","Barmer","Beawar","Bharatpur","Bhilwara","Bikaner","Bundi","Chittorgarh","Churu","Dausa","Deeg","Dholpur","Didwana-Kuchaman","Dudu","Dungarpur","Gangapur City","Hanumangarh","Jaipur","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Karauli","Kekri","Khairthal-Tijara","Kota","Kotputli-Behror","Nagaur","Neem Ka Thana","Pali","Phalodi","Pratapgarh (Rajasthan)","Rajsamand","Salumbar","Sanchore","Sawai Madhopur","Shahpura","Sikar","Sirohi","Sri Ganganagar","Tonk","Udaipur"],"Sikkim":["Gangtok","Gyalshing","Mangan","Namchi","Pakyong","Soreng"],"Tamil Nadu":["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kanyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"],"Telangana":["Adilabad","Bhadradri Kothagudem","Hanumakonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Komaram Bheem","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal-Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Ranga Reddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],"Tripura":["Dhalai","Gomati","Khowai","North Tripura","Sepahijala","South Tripura","Unakoti","West Tripura"],"Uttar Pradesh":["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar (Noida)","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kushinagar","Lakhimpur Kheri","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],"Uttarakhand":["Almora","Bageshwar","Chamoli","Champawat","Dehradun","Haridwar","Nainital","Pauri Garhwal","Pithoragarh","Rudraprayag","Tehri Garhwal","Udham Singh Nagar","Uttarkashi"],"West Bengal":["Alipurduar","Bankura","Birbhum","Cooch Behar","Dakshin Dinajpur","Darjeeling","Hooghly","Howrah","Jalpaiguri","Jhargram","Kalimpong","Kolkata","Malda","Murshidabad","Nadia","North 24 Parganas","Paschim Bardhaman","Paschim Medinipur","Purba Bardhaman","Purba Medinipur","Purulia","South 24 Parganas","Uttar Dinajpur"],"Andaman and Nicobar Islands":["Nicobar","North and Middle Andaman","South Andaman"],"Chandigarh":["Chandigarh"],"Dadra and Nagar Haveli and Daman and Diu":["Dadra and Nagar Haveli","Daman","Diu"],"Delhi":["Central Delhi","East Delhi","New Delhi","North Delhi","North East Delhi","North West Delhi","Shahdara","South Delhi","South East Delhi","South West Delhi","West Delhi"],"Jammu and Kashmir":["Anantnag","Bandipora","Baramulla","Budgam","Doda","Ganderbal","Jammu","Kathua","Kishtwar","Kulgam","Kupwara","Poonch","Pulwama","Rajouri","Ramban","Reasi","Samba","Shopian","Srinagar","Udhampur"],"Ladakh":["Kargil","Leh"],"Lakshadweep":["Lakshadweep"],"Puducherry":["Karaikal","Mahe","Puducherry","Yanam"]};
+      const MAJOR_22_IDS = ["dhule|maharashtra","jalgaon|maharashtra","nashik|maharashtra","mumbai|maharashtra","pune|maharashtra","nagpur|maharashtra","chhatrapati sambhajinagar|maharashtra","surat|gujarat","ahmedabad|gujarat","new delhi|delhi","gurugram|haryana","gautam buddha nagar (noida)|uttar pradesh","jaipur|rajasthan","lucknow|uttar pradesh","chandigarh|chandigarh","bhopal|madhya pradesh","bengaluru|karnataka","chennai|tamil nadu","hyderabad|telangana","thiruvananthapuram|kerala","kolkata|west bengal","patna|bihar"];
+
+      const BASE_CITIES = [];
+      const CITY_BY_ID = new Map();
+      Object.entries(STATE_DISTRICTS).forEach(([stateName, districts]) => {
+        const sb = STATE_BENCHMARKS[stateName] || STATE_BENCHMARKS['Maharashtra'];
+        districts.forEach(distName => {
+          const id = `${distName.toLowerCase()}|${stateName.toLowerCase()}`;
+          const ov = DISTRICT_OVERRIDES[id] || {};
+          const item = {
+            id,
+            name: distName,
+            state: stateName,
+            label: `${distName} (${stateName})`,
+            region: sb.region,
+            alias: ov.alias || '',
+            isVerifiedDistrict: Boolean(DISTRICT_OVERRIDES[id]),
+            gold24: ov.gold24 || sb.gold24,
+            gold22: ov.gold22 || sb.gold22,
+            gold18: ov.gold18 || sb.gold18,
+            silverKg: 175000,
+            petrol: ov.petrol || sb.petrol,
+            diesel: ov.diesel || sb.diesel,
+            cng: ov.cng || sb.cng,
+            lpg: ov.lpg || sb.lpg
+          };
+          BASE_CITIES.push(item);
+          CITY_BY_ID.set(id, item);
+        });
+      });
+
+      const HISTORY_10D = {
+        labels: ['01 Dec', '02 Dec', '03 Dec', '04 Dec', '05 Dec', '06 Dec', '07 Dec', '08 Dec', '09 Dec', '10 Dec'],
+        gold24: [126000, 126710, 129930, 127150, 132000, 132000, 130860, 131020, 131020, 131180],
+        gold22: [115500, 116150, 119100, 116550, 121000, 121000, 119960, 120100, 120100, 120250],
+        silver: [175000, 170000, 175000, 175000, 175000, 175000, 175000, 175000, 170000, 175000]
+      };
+
+      const STORAGE_KEY = 'bullion_fuel_pulse_state_v3';
+
+      // --- App State ---
+      const state = {
+        trackedIds: ['dhule|maharashtra', 'jalgaon|maharashtra', 'nashik|maharashtra', 'surat|gujarat', 'mumbai|maharashtra', 'pune|maharashtra', 'new delhi|delhi'],
+        primaryId: 'dhule|maharashtra',
+        dropdownIndex: 0,
+        karat: '24K',
+        goldUnitGrams: 10,
+        silverUnitGrams: 1000,
+        bullionBasis: 'retail', // 'retail' | 'bullion'
+        theme: 'dark', // 'dark' | 'light'
+        leaderboardFuel: 'petrol', // 'petrol' | 'diesel' | 'cng'
+        buyPowerAmount: 5000,
+        searchQuery: '',
+        modalSearchQuery: '',
+        modalRegion: 'All',
+        sortBy: 'default',
+        trendTab: 'gold24',
+        calcTab: 'bullion',
+        autoRefreshMs: 0,
+        refreshCount: 0,
+        lastRefreshed: null,
+        isLiveFeed: false,
+        isLiveFuel: false,
+        liveFuelUpdatedAt: null,
+        fuelFeedUrl: 'https://raw.githubusercontent.com/HeisenBerg0718/my-fuel-prices/main/fuel.json',
+        liveFuelRates: {}, // { cityId: { petrol, diesel, cng, lpg } }
+        liveStateFuelRates: {}, // { stateLower: { petrol, diesel, cng, lpg } }
+        liveSpot: { ...REF_SPOT },
+        isLiveFx: false,
+        fxRates: {
+          USD: 1, INR: 92.74, EUR: 0.9269, GBP: 0.788, AED: 3.6725, SAR: 3.75,
+          CAD: 1.41, AUD: 1.56, SGD: 1.34, JPY: 151.5, CHF: 0.88, CNY: 7.25,
+          HKD: 7.78, NZD: 1.71, MYR: 4.44, THB: 34.1, QAR: 3.64, KWD: 0.307,
+          OMR: 0.385, BHD: 0.376, KRW: 1410, NPR: 148.38, LKR: 295.0, BDT: 119.5
+        },
+        goldFactor: 1,
+        silverFactor: 1,
+        customFuelOverrides: {}, // { cityId: { petrol, diesel, cng, lpg } }
+        customCities: [] // user-added towns/cities persisted in localStorage
+      };
+
+      let autoRefreshTimer = null;
+      let toastTimer = null;
+      let bullionChart = null;
+      let fuelChart = null;
+
+      // --- Storage Helpers (Safe) ---
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.customCities)) {
+            state.customCities = parsed.customCities;
+            state.customCities.forEach(c => registerCustomCityObj(c));
+          }
+          if (Array.isArray(parsed.trackedIds) && parsed.trackedIds.length > 0) {
+            const validIds = parsed.trackedIds.filter(id => CITY_BY_ID.has(id));
+            if (validIds.length > 0) state.trackedIds = validIds;
+          }
+          if (parsed.primaryId && state.trackedIds.includes(parsed.primaryId)) {
+            state.primaryId = parsed.primaryId;
+          } else {
+            state.primaryId = state.trackedIds[0];
+          }
+          if (['24K', '22K', '18K'].includes(parsed.karat)) state.karat = parsed.karat;
+          if ([1, 8, 10].includes(parsed.goldUnitGrams)) state.goldUnitGrams = parsed.goldUnitGrams;
+          if ([1, 10, 100, 1000].includes(parsed.silverUnitGrams)) state.silverUnitGrams = parsed.silverUnitGrams;
+          if (['retail', 'bullion'].includes(parsed.bullionBasis)) state.bullionBasis = parsed.bullionBasis;
+          if (['dark', 'light'].includes(parsed.theme)) state.theme = parsed.theme;
+          if (parsed.customFuelOverrides && typeof parsed.customFuelOverrides === 'object') {
+            state.customFuelOverrides = parsed.customFuelOverrides;
+          }
+          if (typeof parsed.fuelFeedUrl === 'string') {
+            state.fuelFeedUrl = parsed.fuelFeedUrl;
+          }
+          if (typeof parsed.refreshCount === 'number' && parsed.refreshCount >= 0) {
+            state.refreshCount = parsed.refreshCount;
+          }
+        } catch (e) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            trackedIds: state.trackedIds,
+            primaryId: state.primaryId,
+            karat: state.karat,
+            goldUnitGrams: state.goldUnitGrams,
+            silverUnitGrams: state.silverUnitGrams,
+            bullionBasis: state.bullionBasis,
+            theme: state.theme,
+            customFuelOverrides: state.customFuelOverrides,
+            customCities: state.customCities,
+            fuelFeedUrl: state.fuelFeedUrl,
+            refreshCount: state.refreshCount
+          }));
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      // --- Formatting Helpers ---
+      function formatINR(num, decimals = 0) {
+        if (!Number.isFinite(num)) return '₹0';
+        return '₹' + num.toLocaleString('en-IN', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function getCityComputed(city) {
+        const override = state.customFuelOverrides[city.id];
+        const liveCity = state.liveFuelRates[city.id];
+        const liveState = state.liveStateFuelRates[(city.state || '').toLowerCase()];
+        const pickRate = (key, fallback) => {
+          if (override && Number.isFinite(Number(override[key]))) return Number(override[key]);
+          if (liveCity && Number.isFinite(Number(liveCity[key]))) return Number(liveCity[key]);
+          if (liveState && Number.isFinite(Number(liveState[key]))) return Number(liveState[key]);
+          return fallback;
+        };
+        const basis = BASIS_MULT[state.bullionBasis] || BASIS_MULT.retail;
+        const gMult = state.goldFactor * basis.gold;
+        const sMult = state.silverFactor * basis.silver;
+        return {
+          ...city,
+          baseGold24: Math.round(city.gold24 * basis.gold),
+          baseGold22: Math.round(city.gold22 * basis.gold),
+          baseGold18: Math.round(city.gold18 * basis.gold),
+          baseSilverKg: Math.round(city.silverKg * basis.silver),
+          gold24: Math.round(city.gold24 * gMult),
+          gold22: Math.round(city.gold22 * gMult),
+          gold18: Math.round(city.gold18 * gMult),
+          silverKg: Math.round(city.silverKg * sMult),
+          petrol: pickRate('petrol', city.petrol),
+          diesel: pickRate('diesel', city.diesel),
+          cng: pickRate('cng', city.cng),
+          lpg: pickRate('lpg', city.lpg),
+          isFuelCustom: Boolean(override),
+          isFuelLive: Boolean(!override && (liveCity || liveState))
+        };
+      }
+
+      function getGoldPriceForSelection(cityObj) {
+        const base10g = state.karat === '24K' ? cityObj.gold24 : state.karat === '22K' ? cityObj.gold22 : cityObj.gold18;
+        return Math.round((base10g / 10) * state.goldUnitGrams);
+      }
+
+      function getBaseGoldPriceForSelection(cityObj) {
+        const base10g = state.karat === '24K' ? cityObj.baseGold24 : state.karat === '22K' ? cityObj.baseGold22 : cityObj.baseGold18;
+        return Math.round((base10g / 10) * state.goldUnitGrams);
+      }
+
+      function getSilverPriceForSelection(cityObj) {
+        return Math.round((cityObj.silverKg / 1000) * state.silverUnitGrams);
+      }
+
+      function getBaseSilverPriceForSelection(cityObj) {
+        return Math.round((cityObj.baseSilverKg / 1000) * state.silverUnitGrams);
+      }
+
+      function getUnitLabel(grams) {
+        if (grams === 1000) return '1 kg';
+        if (grams === 8) return '8g';
+        return grams + 'g';
+      }
+
+      function showToast(msg, tone = 'emerald') {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMessage');
+        const toastDot = document.getElementById('toastDot');
+        if (!toast || !toastMsg || !toastDot) return;
+        toastMsg.textContent = msg;
+        toastDot.className = 'w-2 h-2 rounded-full ' + (tone === 'amber' ? 'bg-amber-400' : 'bg-emerald-400');
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      // --- Live API Refresh (Runs Automatically on Every Open) ---
+      async function fetchWithTimeout(url, ms = 6000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), ms);
+        try {
+          const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function refreshPrices(isManual = false) {
+        const refreshIcon = document.getElementById('refreshIcon');
+        const badge = document.getElementById('feedStatusBadge');
+        const dot = document.getElementById('feedStatusDot');
+        const statusText = document.getElementById('feedStatusText');
+
+        if (refreshIcon) refreshIcon.classList.add('spin-slow');
+        if (statusText) statusText.textContent = 'Refreshing...';
+
+        let gotLive = false;
+        let xau = state.liveSpot.xauUsd;
+        let xag = state.liveSpot.xagUsd;
+        let usdInr = state.liveSpot.usdInr;
+
+        let gotLiveFuel = false;
+        try {
+          const requests = [
+            fetchWithTimeout('https://api.gold-api.com/price/XAU', 6000),
+            fetchWithTimeout('https://api.gold-api.com/price/XAG', 6000),
+            fetchWithTimeout('https://open.er-api.com/v6/latest/USD', 6000)
+          ];
+          const hasFuelUrl = state.fuelFeedUrl && state.fuelFeedUrl.startsWith('https://');
+          if (hasFuelUrl) {
+            const bust = state.fuelFeedUrl + (state.fuelFeedUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
+            requests.push(fetchWithTimeout(bust, 6000));
+          }
+
+          const results = await Promise.allSettled(requests);
+          const [xauRes, xagRes, fxRes, fuelRes] = results;
+
+          if (xauRes && xauRes.status === 'fulfilled' && xauRes.value && Number.isFinite(Number(xauRes.value.price))) {
+            xau = Number(xauRes.value.price);
+            gotLive = true;
+          }
+          if (xagRes && xagRes.status === 'fulfilled' && xagRes.value && Number.isFinite(Number(xagRes.value.price))) {
+            xag = Number(xagRes.value.price);
+            gotLive = true;
+          }
+          if (fxRes && fxRes.status === 'fulfilled' && fxRes.value && fxRes.value.rates && Number.isFinite(Number(fxRes.value.rates.INR))) {
+            usdInr = Number(fxRes.value.rates.INR);
+            state.fxRates = { ...state.fxRates, ...fxRes.value.rates };
+            state.isLiveFx = true;
+            gotLive = true;
+            populateCurrencySelects();
+          }
+          if (fuelRes && fuelRes.status === 'fulfilled' && fuelRes.value && typeof fuelRes.value === 'object') {
+            const cMap = (fuelRes.value.cities && typeof fuelRes.value.cities === 'object') ? fuelRes.value.cities : {};
+            const sMap = (fuelRes.value.states && typeof fuelRes.value.states === 'object') ? fuelRes.value.states : {};
+            state.liveFuelRates = cMap;
+            state.liveStateFuelRates = sMap;
+            state.liveFuelUpdatedAt = fuelRes.value.updatedAt || null;
+            gotLiveFuel = Object.keys(cMap).length > 0 || Object.keys(sMap).length > 0;
+          }
+        } catch (e) {
+          gotLive = false;
+        }
+        state.isLiveFuel = gotLiveFuel;
+
+        state.liveSpot = { xauUsd: xau, xagUsd: xag, usdInr };
+        state.isLiveFeed = gotLive;
+
+        if (gotLive) {
+          const rawGoldFactor = (xau * usdInr) / (REF_SPOT.xauUsd * REF_SPOT.usdInr);
+          const rawSilverFactor = (xag * usdInr) / (REF_SPOT.xagUsd * REF_SPOT.usdInr);
+          state.goldFactor = Number.isFinite(rawGoldFactor) && rawGoldFactor > 0.5 && rawGoldFactor < 2.5 ? rawGoldFactor : 1;
+          state.silverFactor = Number.isFinite(rawSilverFactor) && rawSilverFactor > 0.5 && rawSilverFactor < 2.5 ? rawSilverFactor : 1;
+        } else {
+          state.goldFactor = 1;
+          state.silverFactor = 1;
+        }
+
+        state.refreshCount += 1;
+        state.lastRefreshed = new Date();
+        saveState();
+
+        if (refreshIcon) refreshIcon.classList.remove('spin-slow');
+
+        if (badge && dot && statusText) {
+          if (gotLive && gotLiveFuel) {
+            badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+            statusText.textContent = 'Live Bullion + Fuel';
+          } else if (gotLive) {
+            badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
+            statusText.textContent = 'Live Bullion Feed';
+          } else if (gotLiveFuel) {
+            badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/15 text-sky-300 border border-sky-500/30';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse';
+            statusText.textContent = 'Live Fuel Feed';
+          } else {
+            badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30';
+            dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
+            statusText.textContent = 'Verified Baseline';
+          }
+        }
+
+        renderAll();
+
+        if (isManual) {
+          showToast(gotLive ? 'Live bullion & FX rates refreshed!' : 'Refreshed with verified Dec 10 baseline', gotLive ? 'emerald' : 'amber');
+        }
+      }
+
+      // --- Rendering ---
+      function renderSpotBar() {
+        const timeEl = document.getElementById('lastRefreshedTime');
+        const countEl = document.getElementById('refreshCountDisplay');
+        const xauEl = document.getElementById('spotXau');
+        const xagEl = document.getElementById('spotXag');
+        const fxEl = document.getElementById('spotUsdInr');
+        const xauDeltaEl = document.getElementById('spotXauDelta');
+        const xagDeltaEl = document.getElementById('spotXagDelta');
+
+        if (timeEl && state.lastRefreshed) {
+          timeEl.textContent = state.lastRefreshed.toLocaleTimeString('en-IN', {
+            hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+          });
+        }
+        if (countEl) countEl.textContent = String(state.refreshCount);
+        if (xauEl) xauEl.textContent = '$' + state.liveSpot.xauUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '/oz';
+        if (xagEl) xagEl.textContent = '$' + state.liveSpot.xagUsd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '/oz';
+        if (fxEl) fxEl.textContent = '₹' + state.liveSpot.usdInr.toFixed(2);
+
+        const xauPct = ((state.liveSpot.xauUsd - REF_SPOT.xauUsd) / REF_SPOT.xauUsd) * 100;
+        const xagPct = ((state.liveSpot.xagUsd - REF_SPOT.xagUsd) / REF_SPOT.xagUsd) * 100;
+
+        if (xauDeltaEl) {
+          if (Math.abs(xauPct) >= 0.01) {
+            xauDeltaEl.textContent = `(${xauPct >= 0 ? '+' : ''}${xauPct.toFixed(2)}%)`;
+            xauDeltaEl.className = xauPct >= 0 ? 'text-emerald-400 text-[11px]' : 'text-rose-400 text-[11px]';
+          } else {
+            xauDeltaEl.textContent = '';
+          }
+        }
+        if (xagDeltaEl) {
+          if (Math.abs(xagPct) >= 0.01) {
+            xagDeltaEl.textContent = `(${xagPct >= 0 ? '+' : ''}${xagPct.toFixed(2)}%)`;
+            xagDeltaEl.className = xagPct >= 0 ? 'text-emerald-400 text-[11px]' : 'text-rose-400 text-[11px]';
+          } else {
+            xagDeltaEl.textContent = '';
+          }
+        }
+      }
+
+      function renderCityPills() {
+        const container = document.getElementById('cityPillsContainer');
+        const badge = document.getElementById('trackedCountBadge');
+        const countLabel = document.getElementById('districtCountLabel');
+        if (badge) badge.textContent = String(state.trackedIds.length);
+        if (countLabel) countLabel.textContent = `${BASE_CITIES.length} Indian districts`;
+        if (!container) return;
+
+        const trackedCities = state.trackedIds.map(id => CITY_BY_ID.get(id)).filter(Boolean);
+        container.innerHTML = trackedCities.map(city => {
+          const isPrimary = city.id === state.primaryId;
+          const wrapClass = isPrimary
+            ? 'bg-amber-500 text-slate-950 font-bold shadow-sm shadow-amber-500/20 border-amber-400'
+            : 'bg-slate-900 text-slate-200 hover:bg-slate-800 border-slate-700/80 font-medium';
+          const removeBtnClass = isPrimary
+            ? 'text-slate-900/70 hover:text-slate-950 hover:bg-amber-600/30'
+            : 'text-slate-400 hover:text-rose-400 hover:bg-slate-700/70';
+          return `
+            <div class="inline-flex items-center rounded-full text-xs border transition ${wrapClass}">
+              <button type="button" data-city-pill="${city.id}" class="pl-3 pr-1.5 py-1.5 rounded-l-full text-left">${city.label}</button>
+              <button type="button" data-remove-city="${city.id}" aria-label="Remove ${city.label}" title="Remove ${city.label}" class="pr-2.5 pl-1 py-1.5 rounded-r-full transition ${removeBtnClass}">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function addTrackedCity(cityId) {
+        const city = CITY_BY_ID.get(cityId);
+        if (!city) return;
+        if (!state.trackedIds.includes(cityId)) {
+          state.trackedIds.push(cityId);
+          state.primaryId = cityId;
+          saveState();
+          renderAll();
+          showToast(`Added ${city.label}`);
+        } else {
+          state.primaryId = cityId;
+          saveState();
+          renderAll();
+          showToast(`${city.label} is already tracked — set as Primary`, 'amber');
+        }
+      }
+
+      function removeTrackedCity(cityId) {
+        const city = CITY_BY_ID.get(cityId);
+        if (state.trackedIds.length <= 1) {
+          showToast('Keep at least 1 city tracked', 'amber');
+          return;
+        }
+        state.trackedIds = state.trackedIds.filter(id => id !== cityId);
+        if (state.primaryId === cityId) state.primaryId = state.trackedIds[0];
+        saveState();
+        renderAll();
+        if (city) showToast(`Removed ${city.label}`, 'amber');
+      }
+
+      function getDistrictMatches(query) {
+        const q = (query || '').trim().toLowerCase();
+        if (!q) return [];
+        const starts = [];
+        const contains = [];
+        for (const c of BASE_CITIES) {
+          const hay = `${c.name} ${c.state} ${c.alias}`.toLowerCase();
+          if (c.name.toLowerCase().startsWith(q)) starts.push(c);
+          else if (hay.includes(q)) contains.push(c);
+          if (starts.length + contains.length >= 24) break;
+        }
+        return [...starts, ...contains].slice(0, 12);
+      }
+
+      function renderDistrictDropdown() {
+        const input = document.getElementById('districtAddInput');
+        const dd = document.getElementById('districtDropdown');
+        if (!input || !dd) return;
+        const matches = getDistrictMatches(input.value);
+        if (matches.length === 0) {
+          if (input.value.trim().length > 0) {
+            const rawQ = input.value.trim();
+            dd.innerHTML = `
+              <div class="px-4 py-3 flex items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">No preset district for "${rawQ}".</span>
+                <button type="button" data-quick-custom="${rawQ.replace(/"/g, '&quot;')}" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shrink-0">
+                  + Add "${rawQ}"
+                </button>
+              </div>
+            `;
+            dd.classList.remove('hidden');
+          } else {
+            dd.classList.add('hidden');
+            dd.innerHTML = '';
+          }
+          return;
+        }
+        if (state.dropdownIndex >= matches.length) state.dropdownIndex = 0;
+        dd.innerHTML = matches.map((c, idx) => {
+          const added = state.trackedIds.includes(c.id);
+          const hi = idx === state.dropdownIndex ? 'bg-slate-800/90' : 'hover:bg-slate-800/60';
+          return `
+            <button type="button" data-pick-district="${c.id}" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left border-b border-slate-800/60 last:border-b-0 transition ${hi}">
+              <div>
+                <div class="text-xs font-semibold text-white">${c.label}</div>
+                <div class="text-[11px] text-slate-400 tabular-nums">Petrol ₹${c.petrol.toFixed(2)} • Diesel ₹${c.diesel.toFixed(2)} • CNG ₹${c.cng.toFixed(2)}</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${added ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300'}">
+                ${added ? 'Added ✓' : '+ Add'}
+              </span>
+            </button>
+          `;
+        }).join('');
+        dd.classList.remove('hidden');
+      }
+
+      function renderControlsState() {
+        document.querySelectorAll('.karat-btn').forEach(btn => {
+          const active = btn.getAttribute('data-karat') === state.karat;
+          btn.className = 'karat-btn px-2.5 py-1 rounded-md font-semibold transition ' +
+            (active ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white');
+        });
+
+        document.querySelectorAll('.basis-btn').forEach(btn => {
+          const active = btn.getAttribute('data-basis') === state.bullionBasis;
+          btn.className = 'basis-btn px-2 py-0.5 rounded font-semibold transition ' +
+            (active ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white');
+        });
+
+        const goldUnitSel = document.getElementById('goldUnitSelect');
+        const silverUnitSel = document.getElementById('silverUnitSelect');
+        if (goldUnitSel) goldUnitSel.value = String(state.goldUnitGrams);
+        if (silverUnitSel) silverUnitSel.value = String(state.silverUnitGrams);
+
+        document.querySelectorAll('.trend-tab').forEach(btn => {
+          const active = btn.getAttribute('data-trend') === state.trendTab;
+          btn.className = 'trend-tab px-2.5 py-1 rounded-md font-semibold transition ' +
+            (active ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white');
+        });
+
+        const bullionTabBtn = document.getElementById('calcTabBullion');
+        const fuelTabBtn = document.getElementById('calcTabFuel');
+        const currTabBtn = document.getElementById('calcTabCurrency');
+        const bullionPanel = document.getElementById('bullionCalcPanel');
+        const fuelPanel = document.getElementById('fuelCalcPanel');
+        const currPanel = document.getElementById('currencyCalcPanel');
+        if (bullionTabBtn && fuelTabBtn && bullionPanel && fuelPanel) {
+          const isBullion = state.calcTab === 'bullion';
+          const isFuel = state.calcTab === 'fuel';
+          const isCurr = state.calcTab === 'currency';
+          bullionTabBtn.className = 'px-3 py-1.5 rounded-md font-semibold transition ' +
+            (isBullion ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white');
+          fuelTabBtn.className = 'px-3 py-1.5 rounded-md font-semibold transition ' +
+            (isFuel ? 'bg-sky-500 text-slate-950' : 'text-slate-400 hover:text-white');
+          if (currTabBtn) {
+            currTabBtn.className = 'px-3 py-1.5 rounded-md font-semibold transition ' +
+              (isCurr ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white');
+          }
+          bullionPanel.classList.toggle('hidden', !isBullion);
+          fuelPanel.classList.toggle('hidden', !isFuel);
+          if (currPanel) currPanel.classList.toggle('hidden', !isCurr);
+        }
+      }
+
+      function renderKpis() {
+        const rawPrimary = BASE_CITIES.find(c => c.id === state.primaryId) || BASE_CITIES[0];
+        const primary = getCityComputed(rawPrimary);
+        const trackedComputed = state.trackedIds.map(id => CITY_BY_ID.get(id)).filter(Boolean).map(getCityComputed);
+
+        const goldPrice = getGoldPriceForSelection(primary);
+        const baseGoldPrice = getBaseGoldPriceForSelection(primary);
+        const silverPrice = getSilverPriceForSelection(primary);
+        const baseSilverPrice = getBaseSilverPriceForSelection(primary);
+
+        const goldPerGram = Math.round((state.karat === '24K' ? primary.gold24 : state.karat === '22K' ? primary.gold22 : primary.gold18) / 10);
+        const silverPerGram = Math.round(primary.silverKg / 1000);
+
+        const cityLabel = `${primary.name}, ${primary.state}`;
+        const basisTag = state.bullionBasis === 'bullion' ? 'Spot' : 'Retail';
+
+        document.getElementById('kpiGoldLabel').textContent = `Gold ${state.karat} (${getUnitLabel(state.goldUnitGrams)}) • ${basisTag}`;
+        document.getElementById('kpiGoldCity').textContent = cityLabel;
+        document.getElementById('kpiGoldPrice').textContent = formatINR(goldPrice);
+        document.getElementById('kpiGoldSub').textContent = `${formatINR(goldPerGram)}/g`;
+
+        const goldChangeEl = document.getElementById('kpiGoldChange');
+        if (state.isLiveFeed && Math.abs(goldPrice - baseGoldPrice) >= 1) {
+          const diff = goldPrice - baseGoldPrice;
+          const pct = baseGoldPrice > 0 ? (diff / baseGoldPrice) * 100 : 0;
+          goldChangeEl.textContent = `${diff >= 0 ? '+' : '-'}${formatINR(Math.abs(diff))} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% live)`;
+          goldChangeEl.className = `inline-flex items-center gap-1 font-medium ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        } else {
+          const baseDelta10g = state.karat === '24K' ? 160 : state.karat === '22K' ? 150 : 120;
+          const scaledGoldDelta = Math.round((baseDelta10g / 10) * state.goldUnitGrams);
+          goldChangeEl.textContent = `+${formatINR(scaledGoldDelta)} (+0.12% day)`;
+          goldChangeEl.className = 'inline-flex items-center gap-1 font-medium text-emerald-400';
+        }
+
+        document.getElementById('kpiSilverLabel').textContent = `Silver 999 (${getUnitLabel(state.silverUnitGrams)}) • ${basisTag}`;
+        document.getElementById('kpiSilverCity').textContent = cityLabel;
+        document.getElementById('kpiSilverPrice').textContent = formatINR(silverPrice);
+        document.getElementById('kpiSilverSub').textContent = `${formatINR(silverPerGram)}/g`;
+
+        const silverChangeEl = document.getElementById('kpiSilverChange');
+        if (state.isLiveFeed && Math.abs(silverPrice - baseSilverPrice) >= 1) {
+          const diff = silverPrice - baseSilverPrice;
+          const pct = baseSilverPrice > 0 ? (diff / baseSilverPrice) * 100 : 0;
+          silverChangeEl.textContent = `${diff >= 0 ? '+' : '-'}${formatINR(Math.abs(diff))} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}% live)`;
+          silverChangeEl.className = `inline-flex items-center gap-1 font-medium ${diff >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+        } else {
+          const scaledSilverDelta = Math.round((5000 / 1000) * state.silverUnitGrams);
+          silverChangeEl.textContent = `+${formatINR(scaledSilverDelta)} (+2.94% day)`;
+          silverChangeEl.className = 'inline-flex items-center gap-1 font-medium text-emerald-400';
+        }
+
+        document.getElementById('kpiPetrolCity').textContent = cityLabel;
+        document.getElementById('kpiPetrolPrice').textContent = formatINR(primary.petrol, 2);
+        document.getElementById('kpiPetrolBadge').textContent = primary.isFuelCustom ? 'Custom Local Rate' : (primary.isFuelLive ? 'Live Fuel Feed' : 'OMC 6 AM Rate');
+
+        document.getElementById('kpiDieselCity').textContent = cityLabel;
+        document.getElementById('kpiDieselPrice').textContent = formatINR(primary.diesel, 2);
+        document.getElementById('kpiDieselBadge').textContent = primary.isFuelCustom ? 'Custom Local Rate' : (primary.isFuelLive ? 'Live Fuel Feed' : 'OMC 6 AM Rate');
+
+        document.getElementById('kpiCngCity').textContent = cityLabel;
+        document.getElementById('kpiCngPrice').textContent = formatINR(primary.cng, 2);
+        document.getElementById('kpiCngBadge').textContent = primary.isFuelCustom ? 'Custom Local Rate' : (primary.isFuelLive ? 'Live Fuel Feed' : 'City Gas Rate');
+
+        document.getElementById('kpiLpgCity').textContent = cityLabel;
+        document.getElementById('kpiLpgPrice').textContent = formatINR(primary.lpg, 2);
+        document.getElementById('kpiLpgBadge').textContent = primary.isFuelCustom ? 'Custom Local Rate' : (primary.isFuelLive ? 'Live Fuel Feed' : 'Monthly OMC Rate');
+
+        // Fuel ranks among tracked cities
+        const rankOf = (key) => [...trackedComputed].sort((a, b) => a[key] - b[key]).findIndex(c => c.id === primary.id) + 1;
+        const totalTracked = trackedComputed.length;
+        document.getElementById('kpiPetrolRank').textContent = `#${rankOf('petrol')} cheapest of ${totalTracked}`;
+        document.getElementById('kpiDieselRank').textContent = `#${rankOf('diesel')} cheapest of ${totalTracked}`;
+        document.getElementById('kpiCngRank').textContent = `#${rankOf('cng')} cheapest of ${totalTracked}`;
+        document.getElementById('kpiLpgRank').textContent = `#${rankOf('lpg')} cheapest of ${totalTracked}`;
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById('cityTableBody');
+        const thGold = document.getElementById('thGold');
+        const thSilver = document.getElementById('thSilver');
+        if (!tbody) return;
+
+        if (thGold) thGold.textContent = `Gold ${state.karat} (${getUnitLabel(state.goldUnitGrams)})`;
+        if (thSilver) thSilver.textContent = `Silver (${getUnitLabel(state.silverUnitGrams)})`;
+
+        let rows = state.trackedIds.map(id => CITY_BY_ID.get(id)).filter(Boolean).map(getCityComputed);
+
+        const q = state.searchQuery.trim().toLowerCase();
+        if (q) {
+          rows = rows.filter(c => c.name.toLowerCase().includes(q) || c.state.toLowerCase().includes(q));
+        }
+
+        if (state.sortBy === 'name') rows.sort((a, b) => a.name.localeCompare(b.name));
+        else if (state.sortBy === 'petrolAsc') rows.sort((a, b) => a.petrol - b.petrol);
+        else if (state.sortBy === 'petrolDesc') rows.sort((a, b) => b.petrol - a.petrol);
+        else if (state.sortBy === 'dieselAsc') rows.sort((a, b) => a.diesel - b.diesel);
+        else if (state.sortBy === 'cngAsc') rows.sort((a, b) => a.cng - b.cng);
+        else if (state.sortBy === 'lpgAsc') rows.sort((a, b) => a.lpg - b.lpg);
+        else if (state.sortBy === 'goldAsc') rows.sort((a, b) => a.gold24 - b.gold24);
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-sm text-slate-400">No tracked cities match "${q}".</td></tr>`;
+          return;
+        }
+
+        const minPetrol = Math.min(...rows.map(r => r.petrol));
+        const maxPetrol = Math.max(...rows.map(r => r.petrol));
+
+        tbody.innerHTML = rows.map(city => {
+          const isPrimary = city.id === state.primaryId;
+          const petrolTag = rows.length > 1 && city.petrol === minPetrol
+            ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-emerald-500/15 text-emerald-300 font-semibold">Low</span>'
+            : rows.length > 1 && city.petrol === maxPetrol
+              ? '<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-rose-500/15 text-rose-300 font-semibold">High</span>'
+              : '';
+          const customDot = city.isFuelCustom
+            ? '<span title="Custom local rate" class="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-amber-400"></span>'
+            : '';
+
+          return `
+            <tr data-row-city="${city.id}" class="cursor-pointer transition ${isPrimary ? 'bg-amber-500/10' : 'hover:bg-slate-800/40'}">
+              <td class="py-3.5 px-4 sm:px-5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full shrink-0 ${isPrimary ? 'bg-amber-400' : 'bg-slate-600'}"></span>
+                  <div>
+                    <div class="font-semibold text-white flex items-center gap-1.5">
+                      ${city.name}
+                      ${isPrimary ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">Primary</span>' : ''}${city.isCustomCity ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">Custom</span>' : ''}
+                    </div>
+                    <div class="text-xs text-slate-400">${city.state}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3.5 px-3 text-right font-semibold text-amber-200">${formatINR(getGoldPriceForSelection(city))}</td>
+              <td class="py-3.5 px-3 text-right font-medium text-slate-200">${formatINR(getSilverPriceForSelection(city))}</td>
+              <td class="py-3.5 px-3 text-right font-medium text-sky-300">${formatINR(city.petrol, 2)}${customDot}${petrolTag}</td>
+              <td class="py-3.5 px-3 text-right font-medium text-emerald-300">${formatINR(city.diesel, 2)}</td>
+              <td class="py-3.5 px-3 text-right font-medium text-violet-300">${formatINR(city.cng, 2)}</td>
+              <td class="py-3.5 px-3 text-right font-medium text-rose-300">${formatINR(city.lpg, 2)}</td>
+              <td class="py-3.5 px-4 sm:px-5 text-right">
+                <button type="button" data-edit-fuel="${city.id}" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
+                  Edit
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function renderCharts() {
+        const isLight = state.theme === 'light';
+        const tickColor = isLight ? '#475569' : '#94a3b8';
+        const legendColor = isLight ? '#334155' : '#cbd5e1';
+        const gridColor = isLight ? 'rgba(100, 116, 139, 0.16)' : 'rgba(148, 163, 184, 0.08)';
+
+        // 1. 10-Day Bullion Trend Chart
+        const trendCanvas = document.getElementById('bullionTrendChart');
+        if (trendCanvas && typeof Chart !== 'undefined') {
+          const isSilver = state.trendTab === 'silver';
+          const is22K = state.trendTab === 'gold22';
+          const basis = BASIS_MULT[state.bullionBasis] || BASIS_MULT.retail;
+          const basisScale = isSilver ? basis.silver : basis.gold;
+          const baseSeries = isSilver ? HISTORY_10D.silver : is22K ? HISTORY_10D.gold22 : HISTORY_10D.gold24;
+          const series = baseSeries.map((val, idx) => {
+            const scaled = val * basisScale;
+            if (idx === baseSeries.length - 1) {
+              return Math.round(scaled * (isSilver ? state.silverFactor : state.goldFactor));
+            }
+            return Math.round(scaled);
+          });
+
+          const lineColor = isSilver ? (isLight ? '#475569' : '#cbd5e1') : is22K ? (isLight ? '#d97706' : '#fbbf24') : '#f59e0b';
+          const fillColor = isSilver ? (isLight ? 'rgba(71, 85, 105, 0.12)' : 'rgba(203, 213, 225, 0.14)') : 'rgba(245, 158, 11, 0.16)';
+          const label = isSilver ? 'Silver 999 (₹/kg)' : is22K ? 'Gold 22K (₹/10g)' : 'Gold 24K (₹/10g)';
+
+          if (bullionChart) bullionChart.destroy();
+          bullionChart = new Chart(trendCanvas.getContext('2d'), {
+            type: 'line',
+            data: {
+              labels: HISTORY_10D.labels,
+              datasets: [{
+                label,
+                data: series,
+                borderColor: lineColor,
+                backgroundColor: fillColor,
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.32,
+                pointRadius: 3.5,
+                pointHoverRadius: 6,
+                pointBackgroundColor: lineColor
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: '#0f172a',
+                  borderColor: '#334155',
+                  borderWidth: 1,
+                  titleColor: '#f8fafc',
+                  bodyColor: '#e2e8f0',
+                  callbacks: {
+                    label: ctx => `${label}: ${formatINR(ctx.parsed.y)}`
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { color: gridColor },
+                  ticks: { color: tickColor, font: { size: 11 } }
+                },
+                y: {
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: tickColor,
+                    font: { size: 11 },
+                    callback: v => '₹' + Number(v).toLocaleString('en-IN')
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // 2. Fuel Comparison Bar Chart (Petrol, Diesel & CNG)
+        const fuelCanvas = document.getElementById('fuelCompareChart');
+        if (fuelCanvas && typeof Chart !== 'undefined') {
+          const tracked = state.trackedIds.map(id => CITY_BY_ID.get(id)).filter(Boolean).map(getCityComputed).slice(0, 10);
+          const allFuelVals = tracked.flatMap(c => [c.petrol, c.diesel, c.cng]).filter(v => Number.isFinite(v) && v > 0);
+          const dynamicMinY = allFuelVals.length ? Math.max(40, Math.floor((Math.min(...allFuelVals) - 8) / 5) * 5) : 65;
+
+          if (fuelChart) fuelChart.destroy();
+          fuelChart = new Chart(fuelCanvas.getContext('2d'), {
+            type: 'bar',
+            data: {
+              labels: tracked.map(c => c.name),
+              datasets: [
+                {
+                  label: 'Petrol (₹/L)',
+                  data: tracked.map(c => c.petrol),
+                  backgroundColor: isLight ? 'rgba(2, 132, 199, 0.85)' : 'rgba(56, 189, 248, 0.85)',
+                  borderRadius: 5,
+                  maxBarThickness: 20
+                },
+                {
+                  label: 'Diesel (₹/L)',
+                  data: tracked.map(c => c.diesel),
+                  backgroundColor: isLight ? 'rgba(5, 150, 105, 0.85)' : 'rgba(52, 211, 153, 0.85)',
+                  borderRadius: 5,
+                  maxBarThickness: 20
+                },
+                {
+                  label: 'CNG (₹/kg)',
+                  data: tracked.map(c => c.cng),
+                  backgroundColor: isLight ? 'rgba(124, 58, 237, 0.85)' : 'rgba(167, 139, 250, 0.85)',
+                  borderRadius: 5,
+                  maxBarThickness: 20
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: 'top',
+                  align: 'end',
+                  labels: { color: legendColor, boxWidth: 11, font: { size: 11 } }
+                },
+                tooltip: {
+                  backgroundColor: '#0f172a',
+                  borderColor: '#334155',
+                  borderWidth: 1,
+                  callbacks: {
+                    label: ctx => `${ctx.dataset.label}: ₹${Number(ctx.parsed.y).toFixed(2)}`
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  grid: { display: false },
+                  ticks: { color: tickColor, font: { size: 11 } }
+                },
+                y: {
+                  min: dynamicMinY,
+                  grid: { color: gridColor },
+                  ticks: {
+                    color: tickColor,
+                    font: { size: 11 },
+                    callback: v => '₹' + v
+                  }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      const POPULAR_CURRENCIES = [
+        ['INR', 'Indian Rupee (₹)'],
+        ['USD', 'US Dollar ($)'],
+        ['EUR', 'Euro (€)'],
+        ['GBP', 'British Pound (£)'],
+        ['AED', 'UAE Dirham'],
+        ['SAR', 'Saudi Riyal'],
+        ['CAD', 'Canadian Dollar'],
+        ['AUD', 'Australian Dollar'],
+        ['SGD', 'Singapore Dollar'],
+        ['JPY', 'Japanese Yen (¥)'],
+        ['CHF', 'Swiss Franc'],
+        ['CNY', 'Chinese Yuan'],
+        ['HKD', 'Hong Kong Dollar'],
+        ['NZD', 'New Zealand Dollar'],
+        ['MYR', 'Malaysian Ringgit'],
+        ['THB', 'Thai Baht'],
+        ['QAR', 'Qatari Riyal'],
+        ['KWD', 'Kuwaiti Dinar'],
+        ['OMR', 'Omani Rial'],
+        ['BHD', 'Bahraini Dinar'],
+        ['KRW', 'South Korean Won'],
+        ['NPR', 'Nepalese Rupee'],
+        ['LKR', 'Sri Lankan Rupee'],
+        ['BDT', 'Bangladeshi Taka']
+      ];
+
+      function populateCurrencySelects() {
+        const fromSel = document.getElementById('calcFxFrom');
+        const toSel = document.getElementById('calcFxTo');
+        if (!fromSel || !toSel) return;
+        const prevFrom = fromSel.value || 'USD';
+        const prevTo = toSel.value || 'INR';
+        const popularSet = new Set(POPULAR_CURRENCIES.map(p => p[0]));
+        const extraCodes = Object.keys(state.fxRates || {})
+          .filter(c => !popularSet.has(c) && Number.isFinite(Number(state.fxRates[c])))
+          .sort();
+
+        const popOpts = POPULAR_CURRENCIES
+          .filter(([code]) => Number.isFinite(Number(state.fxRates[code])))
+          .map(([code, label]) => `<option value="${code}">${code} — ${label}</option>`)
+          .join('');
+        const otherOpts = extraCodes.length
+          ? `<optgroup label="All World Currencies">${extraCodes.map(c => `<option value="${c}">${c}</option>`).join('')}</optgroup>`
+          : '';
+        const html = `<optgroup label="Popular">${popOpts}</optgroup>${otherOpts}`;
+
+        fromSel.innerHTML = html;
+        toSel.innerHTML = html;
+        fromSel.value = state.fxRates[prevFrom] ? prevFrom : 'USD';
+        toSel.value = state.fxRates[prevTo] ? prevTo : 'INR';
+
+        const noteEl = document.getElementById('fxPairCountNote');
+        if (noteEl) {
+          const total = Object.keys(state.fxRates || {}).length;
+          noteEl.textContent = state.isLiveFx
+            ? `Live rates for ${total} currencies (open.er-api.com)`
+            : `Baseline rates (${total} currencies — click Refresh Now for live)`;
+        }
+      }
+
+      function formatCurrencyVal(val, code) {
+        if (!Number.isFinite(val)) return '0.00';
+        const locale = code === 'INR' ? 'en-IN' : 'en-US';
+        const decimals = (val >= 1000 || code === 'JPY' || code === 'KRW') ? 2 : (val < 1 ? 4 : 2);
+        const formatted = val.toLocaleString(locale, {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+        if (code === 'INR') return '₹' + formatted;
+        if (code === 'USD') return '$' + formatted;
+        if (code === 'EUR') return '€' + formatted;
+        if (code === 'GBP') return '£' + formatted;
+        if (code === 'JPY') return '¥' + formatted;
+        return `${formatted} ${code}`;
+      }
+
+      function updateCurrencyConverter() {
+        const fromSel = document.getElementById('calcFxFrom');
+        const toSel = document.getElementById('calcFxTo');
+        if (!fromSel || !toSel) return;
+        if (fromSel.options.length === 0) populateCurrencySelects();
+
+        const amount = Math.max(0, Number(document.getElementById('calcFxAmount')?.value) || 0);
+        const fromCode = fromSel.value || 'USD';
+        const toCode = toSel.value || 'INR';
+        const fromRate = Number(state.fxRates[fromCode]) || 1;
+        const toRate = Number(state.fxRates[toCode]) || 1;
+
+        const unitRate = toRate / fromRate;
+        const invRate = fromRate / toRate;
+        const converted = amount * unitRate;
+
+        const unitEl = document.getElementById('outFxUnitRate');
+        const invEl = document.getElementById('outFxInverseRate');
+        const resEl = document.getElementById('outFxResult');
+        const badgeEl = document.getElementById('outFxFeedBadge');
+
+        if (unitEl) unitEl.textContent = `1 ${fromCode} = ${unitRate >= 1 ? unitRate.toFixed(2) : unitRate.toFixed(4)} ${toCode}`;
+        if (invEl) invEl.textContent = `1 ${toCode} = ${invRate >= 1 ? invRate.toFixed(2) : invRate.toFixed(4)} ${fromCode}`;
+        if (resEl) resEl.textContent = formatCurrencyVal(converted, toCode);
+        if (badgeEl) {
+          badgeEl.textContent = state.isLiveFx ? 'Live FX Feed' : 'Baseline FX';
+          badgeEl.className = state.isLiveFx ? 'text-emerald-400 font-medium' : 'text-amber-300 font-medium';
+        }
+
+        const grid = document.getElementById('fxQuickPairsGrid');
+        if (grid) {
+          const inrRate = Number(state.fxRates.INR) || 92.74;
+          const pairs = ['USD', 'EUR', 'GBP', 'AED', 'CAD', 'AUD'];
+          grid.innerHTML = pairs.map(code => {
+            const r = Number(state.fxRates[code]) || 1;
+            const toInr = inrRate / r;
+            const active = fromCode === code && toCode === 'INR';
+            return `<button type="button" data-fx-pair="${code}" class="fx-pair-card text-left rounded-xl p-2.5 border transition ${active ? 'bg-emerald-500/15 border-emerald-500/50' : 'bg-slate-900/70 border-slate-800 hover:border-emerald-500/40'}">
+              <div class="text-[11px] font-semibold text-slate-400">1 ${code} → INR</div>
+              <div class="text-sm font-bold text-white mt-0.5">₹${toInr.toFixed(2)}</div>
+            </button>`;
+          }).join('');
+        }
+      }
+
+      function populateCalcCitySelects() {
+        const bullionSel = document.getElementById('calcBullionCity');
+        const fuelSel = document.getElementById('calcFuelCity');
+        const tracked = state.trackedIds.map(id => CITY_BY_ID.get(id)).filter(Boolean);
+        const optionsHtml = tracked.map(c => `<option value="${c.id}">${c.name} (${c.state})</option>`).join('');
+
+        [bullionSel, fuelSel].forEach(sel => {
+          if (!sel) return;
+          const prev = sel.value;
+          sel.innerHTML = optionsHtml;
+          if (prev && state.trackedIds.includes(prev)) {
+            sel.value = prev;
+          } else {
+            sel.value = state.primaryId;
+          }
+        });
+      }
+
+      function updateCalculators() {
+        // Bullion Calc
+        const bCityId = document.getElementById('calcBullionCity')?.value || state.primaryId;
+        const metalType = document.getElementById('calcMetalType')?.value || '22K';
+        const weight = Math.max(0, Number(document.getElementById('calcWeightGrams')?.value) || 0);
+        const makingPct = Math.max(0, Number(document.getElementById('calcMakingPct')?.value) || 0);
+        const includeGst = Boolean(document.getElementById('calcIncludeGst')?.checked);
+
+        const bCityRaw = BASE_CITIES.find(c => c.id === bCityId) || BASE_CITIES[0];
+        const bCity = getCityComputed(bCityRaw);
+
+        const perGram = metalType === '24K' ? bCity.gold24 / 10
+          : metalType === '22K' ? bCity.gold22 / 10
+            : metalType === '18K' ? bCity.gold18 / 10
+              : bCity.silverKg / 1000;
+
+        const metalValue = perGram * weight;
+        const makingValue = metalValue * (makingPct / 100);
+        const gstValue = includeGst ? (metalValue + makingValue) * 0.03 : 0;
+        const totalBullion = metalValue + makingValue + gstValue;
+
+        document.getElementById('outMetalValue').textContent = formatINR(Math.round(metalValue));
+        document.getElementById('outMakingValue').textContent = formatINR(Math.round(makingValue));
+        document.getElementById('outGstValue').textContent = formatINR(Math.round(gstValue));
+        document.getElementById('outBullionTotal').textContent = formatINR(Math.round(totalBullion));
+
+        // Fuel Calc (Petrol, Diesel, CNG)
+        const fCityId = document.getElementById('calcFuelCity')?.value || state.primaryId;
+        const fuelType = document.getElementById('calcFuelType')?.value || 'petrol';
+        const dist = Math.max(0, Number(document.getElementById('calcDistanceKm')?.value) || 0);
+        const mileage = Math.max(0.1, Number(document.getElementById('calcMileage')?.value) || 1);
+
+        const fCityRaw = BASE_CITIES.find(c => c.id === fCityId) || BASE_CITIES[0];
+        const fCity = getCityComputed(fCityRaw);
+
+        const isCng = fuelType === 'cng';
+        const unitStr = isCng ? 'kg' : 'L';
+        const mileageUnitEl = document.getElementById('mileageUnitLabel');
+        if (mileageUnitEl) mileageUnitEl.textContent = isCng ? 'km/kg' : 'km/L';
+
+        const rate = fuelType === 'diesel' ? fCity.diesel : isCng ? fCity.cng : fCity.petrol;
+        const unitsNeeded = dist / mileage;
+        const fuelTotal = unitsNeeded * rate;
+        const costPerKm = dist > 0 ? fuelTotal / dist : 0;
+
+        document.getElementById('outFuelRate').textContent = `${formatINR(rate, 2)}/${unitStr}`;
+        document.getElementById('outFuelLitres').textContent = `${unitsNeeded.toFixed(2)} ${unitStr}`;
+        document.getElementById('outCostPerKm').textContent = `${formatINR(costPerKm, 2)}/km`;
+        document.getElementById('outFuelTotal').textContent = formatINR(fuelTotal, 2);
+
+        // 3-Way Running Cost Comparator
+        const pTotal = (dist / 18) * fCity.petrol;
+        const dTotal = (dist / 22) * fCity.diesel;
+        const cTotal = (dist / 26) * fCity.cng;
+
+        document.getElementById('cmpPetrolPerKm').textContent = `${formatINR(fCity.petrol / 18, 2)}/km`;
+        document.getElementById('cmpPetrolTotal').textContent = formatINR(pTotal, 2);
+        document.getElementById('cmpDieselPerKm').textContent = `${formatINR(fCity.diesel / 22, 2)}/km`;
+        document.getElementById('cmpDieselTotal').textContent = formatINR(dTotal, 2);
+        document.getElementById('cmpCngPerKm').textContent = `${formatINR(fCity.cng / 26, 2)}/km`;
+        document.getElementById('cmpCngTotal').textContent = formatINR(cTotal, 2);
+
+        const cngSavings = pTotal - cTotal;
+        const savingsEl = document.getElementById('cmpCngSavings');
+        if (savingsEl) {
+          savingsEl.textContent = cngSavings > 0 ? `Save ${formatINR(cngSavings, 0)} vs Petrol` : '';
+        }
+
+        updateCurrencyConverter();
+      }
+
+      function renderCitiesModal() {
+        const list = document.getElementById('citiesChecklist');
+        if (!list) return;
+
+        document.querySelectorAll('.region-btn').forEach(btn => {
+          const active = btn.getAttribute('data-region') === state.modalRegion;
+          btn.className = 'region-btn px-2.5 py-1 rounded-full font-semibold transition border ' +
+            (active ? 'bg-amber-500 text-slate-950 border-amber-400' : 'bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800');
+        });
+
+        const q = state.modalSearchQuery.trim().toLowerCase();
+        const filtered = BASE_CITIES.filter(city => {
+          const matchRegion = state.modalRegion === 'All' || city.region === state.modalRegion;
+          const matchText = !q || city.name.toLowerCase().includes(q) || city.state.toLowerCase().includes(q);
+          return matchRegion && matchText;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="sm:col-span-2 py-8 text-center text-xs text-slate-400">No cities match "${q}".</div>`;
+          return;
+        }
+
+        const visible = q ? filtered.slice(0, 80) : filtered.slice(0, 60);
+        const extraNote = filtered.length > visible.length
+          ? `<div class="sm:col-span-2 text-center text-[11px] text-slate-400 pt-1">Showing ${visible.length} of ${filtered.length} districts — type in the search box above to narrow down instantly.</div>`
+          : '';
+        list.innerHTML = visible.map(city => {
+          const checked = state.trackedIds.includes(city.id);
+          return `
+            <label class="flex items-center justify-between gap-2 p-3 rounded-xl border cursor-pointer transition ${checked ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'}">
+              <div class="flex items-center gap-2.5">
+                <input type="checkbox" data-toggle-city="${city.id}" ${checked ? 'checked' : ''} class="w-4 h-4 rounded accent-amber-500" />
+                <div>
+                  <div class="text-sm font-semibold text-white">${city.name}</div>
+                  <div class="text-[11px] text-slate-400">${city.state}</div>
+                </div>
+              </div>
+              <div class="text-right tabular-nums">
+                <div class="text-xs font-medium text-sky-300">P ₹${city.petrol.toFixed(2)}</div>
+                <div class="text-[10px] text-violet-300">CNG ₹${city.cng.toFixed(2)}</div>
+              </div>
+            </label>
+          `;
+        }).join('') + extraNote;
+      }
+
+      function applyTheme() {
+        const isLight = state.theme === 'light';
+        document.documentElement.classList.toggle('light', isLight);
+        document.documentElement.classList.toggle('dark', !isLight);
+        const iconEl = document.getElementById('themeToggleIcon');
+        const labelEl = document.getElementById('themeToggleLabel');
+        if (iconEl) iconEl.setAttribute('data-lucide', isLight ? 'moon' : 'sun');
+        if (labelEl) labelEl.textContent = isLight ? 'Dark' : 'Light';
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      function renderBuyingPower() {
+        const amt = Math.max(1, Number(state.buyPowerAmount) || 5000);
+        const rawPrimary = BASE_CITIES.find(c => c.id === state.primaryId) || BASE_CITIES[0];
+        const c = getCityComputed(rawPrimary);
+
+        const titleAmt = document.getElementById('buyPowerTitleAmt');
+        const cityLbl = document.getElementById('buyPowerCityLabel');
+        if (titleAmt) titleAmt.textContent = formatINR(amt, 0);
+        if (cityLbl) cityLbl.textContent = `${c.name} (${c.state})`;
+
+        const pQty = c.petrol > 0 ? amt / c.petrol : 0;
+        const dQty = c.diesel > 0 ? amt / c.diesel : 0;
+        const cQty = c.cng > 0 ? amt / c.cng : 0;
+        const g24Qty = c.gold24 > 0 ? (amt / (c.gold24 / 10)) : 0;
+        const g22Qty = c.gold22 > 0 ? (amt / (c.gold22 / 10)) : 0;
+        const sQty = c.silverKg > 0 ? (amt / (c.silverKg / 1000)) : 0;
+        const inrPerUsd = Number(state.fxRates?.INR) || state.liveSpot.usdInr || 92.74;
+        const eurPerUsd = Number(state.fxRates?.EUR) || 0.9269;
+        const usdAmt = amt / inrPerUsd;
+        const eurAmt = usdAmt * eurPerUsd;
+
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('bpPetrolQty', `${pQty.toFixed(2)} L`);
+        setTxt('bpPetrolSub', `@ ₹${c.petrol.toFixed(2)}/L`);
+        setTxt('bpDieselQty', `${dQty.toFixed(2)} L`);
+        setTxt('bpDieselSub', `@ ₹${c.diesel.toFixed(2)}/L`);
+        setTxt('bpCngQty', `${cQty.toFixed(2)} kg`);
+        setTxt('bpCngSub', `@ ₹${c.cng.toFixed(2)}/kg`);
+        setTxt('bpGoldQty', `${g24Qty.toFixed(3)} g`);
+        setTxt('bpGoldSub', `22K: ${g22Qty.toFixed(3)} g`);
+        setTxt('bpSilverQty', sQty >= 1000 ? `${(sQty / 1000).toFixed(2)} kg` : `${sQty.toFixed(1)} g`);
+        setTxt('bpSilverSub', `@ ₹${(c.silverKg / 1000).toFixed(1)}/g`);
+        setTxt('bpUsdQty', `$${usdAmt.toFixed(2)}`);
+        setTxt('bpEurSub', `€${eurAmt.toFixed(2)}`);
+      }
+
+      function populateDuelSelects() {
+        const selA = document.getElementById('duelCityA');
+        const selB = document.getElementById('duelCityB');
+        if (!selA || !selB) return;
+
+        const prevA = selA.value;
+        const prevB = selB.value;
+        const trackedSet = new Set(state.trackedIds);
+        const trackedCities = state.trackedIds.map(id => CITY_BY_ID.get(id)).filter(Boolean);
+        const otherCities = BASE_CITIES.filter(c => !trackedSet.has(c.id))
+          .slice().sort((a, b) => a.name.localeCompare(b.name));
+
+        const trackedOpts = trackedCities.map(c => `<option value="${c.id}">${c.name} (${c.state})</option>`).join('');
+        const allOpts = otherCities.map(c => `<option value="${c.id}">${c.name} (${c.state})</option>`).join('');
+        const html = `<optgroup label="Your Tracked Cities">${trackedOpts}</optgroup><optgroup label="All Indian Districts">${allOpts}</optgroup>`;
+
+        selA.innerHTML = html;
+        selB.innerHTML = html;
+
+        selA.value = (prevA && CITY_BY_ID.has(prevA)) ? prevA : state.primaryId;
+        const defaultB = state.trackedIds.find(id => id !== selA.value) || 'surat|gujarat';
+        selB.value = (prevB && CITY_BY_ID.has(prevB)) ? prevB : (CITY_BY_ID.has(defaultB) ? defaultB : BASE_CITIES[1]?.id || selA.value);
+      }
+
+      function renderCityDuel() {
+        const selA = document.getElementById('duelCityA');
+        const selB = document.getElementById('duelCityB');
+        if (!selA || !selB) return;
+        if (selA.options.length === 0) populateDuelSelects();
+
+        const rawA = CITY_BY_ID.get(selA.value) || BASE_CITIES[0];
+        const rawB = CITY_BY_ID.get(selB.value) || BASE_CITIES[1] || BASE_CITIES[0];
+        const a = getCityComputed(rawA);
+        const b = getCityComputed(rawB);
+
+        const tank = Math.max(10, Number(document.getElementById('duelTankLitres')?.value) || 45);
+        const tankLbl = document.getElementById('duelTankLabel');
+        if (tankLbl) tankLbl.textContent = `${tank} L`;
+
+        const petrolDiff = Math.abs(a.petrol - b.petrol);
+        const tankSave = petrolDiff * tank;
+        const verdictEl = document.getElementById('duelVerdictBanner');
+        if (verdictEl) {
+          if (petrolDiff < 0.01) {
+            verdictEl.textContent = `Tie! ${a.name} and ${b.name} have the exact same Petrol price (₹${a.petrol.toFixed(2)}/L).`;
+          } else {
+            const cheaper = a.petrol < b.petrol ? a.name : b.name;
+            const costlier = a.petrol < b.petrol ? b.name : a.name;
+            verdictEl.textContent = `Filling a ${tank}L Petrol tank in ${cheaper} saves ${formatINR(tankSave, 0)} vs. ${costlier} (₹${petrolDiff.toFixed(2)}/L cheaper).`;
+          }
+        }
+
+        const metrics = [
+          { label: 'Petrol (1 L)', va: a.petrol, vb: b.petrol, dec: 2 },
+          { label: 'Diesel (1 L)', va: a.diesel, vb: b.diesel, dec: 2 },
+          { label: 'CNG (1 kg)', va: a.cng, vb: b.cng, dec: 2 },
+          { label: 'LPG (14.2 kg)', va: a.lpg, vb: b.lpg, dec: 2 },
+          { label: 'Gold 24K (10g)', va: a.gold24, vb: b.gold24, dec: 0 },
+          { label: 'Gold 22K (10g)', va: a.gold22, vb: b.gold22, dec: 0 },
+          { label: 'Silver 999 (1 kg)', va: a.silverKg, vb: b.silverKg, dec: 0 }
+        ];
+
+        const rowsEl = document.getElementById('duelRows');
+        if (rowsEl) {
+          rowsEl.innerHTML = metrics.map(m => {
+            const diff = Math.abs(m.va - m.vb);
+            const aWins = m.va < m.vb - 0.005;
+            const bWins = m.vb < m.va - 0.005;
+            const diffBadge = diff < 0.01
+              ? '<span class="text-slate-500">Same</span>'
+              : `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">Δ ${formatINR(diff, m.dec)}</span>`;
+            return `<div class="py-2 grid grid-cols-12 items-center gap-2">
+              <div class="col-span-4 text-slate-400 font-medium">${m.label}</div>
+              <div class="col-span-3 text-right font-semibold ${aWins ? 'text-emerald-400' : 'text-slate-200'}">${formatINR(m.va, m.dec)}</div>
+              <div class="col-span-2 text-center text-[10px]">${diffBadge}</div>
+              <div class="col-span-3 text-right font-semibold ${bWins ? 'text-emerald-400' : 'text-slate-200'}">${formatINR(m.vb, m.dec)}</div>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      function renderLeaderboard() {
+        const metric = state.leaderboardFuel || 'petrol';
+        const isBullion = metric === 'gold24' || metric === 'silverKg';
+        const unit = metric === 'gold24' ? '/10g' : (metric === 'silverKg' || metric === 'cng') ? '/kg' : '/L';
+
+        document.querySelectorAll('.lb-fuel-btn').forEach(btn => {
+          const active = btn.getAttribute('data-lb-fuel') === metric;
+          btn.className = 'lb-fuel-btn px-2.5 py-1 rounded-md font-semibold transition ' +
+            (active ? 'bg-amber-500 text-slate-950' : 'text-slate-400 hover:text-white');
+        });
+
+        const ranked = BASE_CITIES.map(c => getCityComputed(c))
+          .filter(c => Number.isFinite(c[metric]) && c[metric] > 0)
+          .sort((a, b) => a[metric] - b[metric]);
+
+        const pickDistinct = (arr) => {
+          const seen = new Set();
+          const out = [];
+          for (const item of arr) {
+            if (!seen.has(item.state)) {
+              seen.add(item.state);
+              out.push(item);
+              if (out.length === 5) break;
+            }
+          }
+          return out;
+        };
+        const cheapest = pickDistinct(ranked);
+        const costliest = pickDistinct(ranked.slice().reverse());
+
+        const fmtVal = (v) => isBullion ? `${formatINR(v, 0)}${unit}` : `₹${v.toFixed(2)}${unit}`;
+        const renderList = (items, colorCls) => items.map((c, idx) => `
+          <button type="button" data-lb-city="${c.id}" class="lb-city-row w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-800/60 transition text-left">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-white truncate">${idx + 1}. ${c.name}</div>
+              <div class="text-[10px] text-slate-400 truncate">${c.state}</div>
+            </div>
+            <div class="text-xs font-bold ${colorCls} shrink-0">${fmtVal(c[metric])}</div>
+          </button>`).join('');
+
+        const cheapEl = document.getElementById('lbCheapestList');
+        const costEl = document.getElementById('lbCostliestList');
+        const subEl = document.getElementById('lbSubtitle');
+        const uniformEl = document.getElementById('lbUniformNote');
+        const splitEl = document.getElementById('lbSplitGrid');
+        const uniformPriceEl = document.getElementById('lbUniformPrice');
+        const hubBtnsEl = document.getElementById('lbHubButtons');
+
+        const spread = ranked.length > 1 ? Math.abs(ranked[ranked.length - 1][metric] - ranked[0][metric]) : 0;
+        const isUniform = spread < 1;
+
+        if (uniformEl && splitEl) {
+          uniformEl.classList.toggle('hidden', !isUniform);
+          splitEl.classList.toggle('hidden', isUniform);
+        }
+
+        if (isUniform && ranked.length > 0) {
+          if (uniformPriceEl) uniformPriceEl.textContent = fmtVal(ranked[0][metric]);
+          if (hubBtnsEl) {
+            const hubs = ['mumbai|maharashtra', 'new delhi|delhi', 'chennai|tamil nadu', 'hyderabad|telangana', 'kolkata|west bengal', 'jaipur|rajasthan'];
+            hubBtnsEl.innerHTML = hubs.map(id => {
+              const raw = CITY_BY_ID.get(id);
+              if (!raw) return '';
+              const c = getCityComputed(raw);
+              return `<button type="button" data-lb-city="${c.id}" class="lb-city-row rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700/80 px-2.5 py-2 text-left transition">
+                <div class="text-xs font-semibold text-white truncate">${c.name}</div>
+                <div class="text-[11px] font-bold text-slate-300 tabular-nums mt-0.5">${fmtVal(c[metric])}</div>
+              </button>`;
+            }).join('');
+          }
+        } else {
+          if (cheapEl) cheapEl.innerHTML = renderList(cheapest, 'text-emerald-400');
+          if (costEl) costEl.innerHTML = renderList(costliest, 'text-rose-400');
+        }
+
+        if (subEl) {
+          subEl.textContent = isUniform
+            ? `Uniform nationwide benchmark across ${ranked.length} Indian districts — click any bullion hub to focus.`
+            : metric === 'gold24'
+              ? `Gold carries uniform 3% GST with small regional spreads across ${ranked.length} districts. Click any city to focus.`
+              : `Ranked across ${ranked.length} Indian districts — click any city to track & focus.`;
+        }
+      }
+
+      function renderAll() {
+        applyTheme();
+        renderSpotBar();
+        renderCityPills();
+        renderControlsState();
+        renderKpis();
+        renderTable();
+        renderCharts();
+        populateCalcCitySelects();
+        updateCalculators();
+        renderBuyingPower();
+        populateDuelSelects();
+        renderCityDuel();
+        renderLeaderboard();
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      }
+
+      // --- Modal Controls ---
+      function registerCustomCityObj(cityObj) {
+        if (!cityObj || !cityObj.id) return;
+        if (!CITY_BY_ID.has(cityObj.id)) {
+          BASE_CITIES.unshift(cityObj);
+          CITY_BY_ID.set(cityObj.id, cityObj);
+        }
+      }
+
+      function populateCustomStateSelect() {
+        const sel = document.getElementById('customCityStateSelect');
+        if (!sel || sel.options.length > 0) return;
+        const states = Object.keys(STATE_BENCHMARKS).sort();
+        sel.innerHTML = states.map(s => `<option value="${s}" ${s === 'Maharashtra' ? 'selected' : ''}>${s}</option>`).join('') +
+          `<option value="__other__">Other / International</option>`;
+      }
+
+      function prefillCustomFuelFromState(stateKey) {
+        const sb = STATE_BENCHMARKS[stateKey] || STATE_BENCHMARKS['Maharashtra'];
+        const otherWrap = document.getElementById('customOtherRegionWrap');
+        if (otherWrap) otherWrap.classList.toggle('hidden', stateKey !== '__other__');
+        document.getElementById('customPetrolInput').value = sb.petrol.toFixed(2);
+        document.getElementById('customDieselInput').value = sb.diesel.toFixed(2);
+        document.getElementById('customCngInput').value = sb.cng.toFixed(2);
+        document.getElementById('customLpgInput').value = sb.lpg.toFixed(2);
+      }
+
+      function openCustomCityModal(prefillName = '') {
+        populateCustomStateSelect();
+        const nameInput = document.getElementById('customCityName');
+        const stateSel = document.getElementById('customCityStateSelect');
+        const otherInput = document.getElementById('customOtherRegionInput');
+        if (nameInput) nameInput.value = prefillName;
+        if (otherInput) otherInput.value = '';
+        if (stateSel) {
+          stateSel.value = 'Maharashtra';
+          prefillCustomFuelFromState('Maharashtra');
+        }
+        const modal = document.getElementById('customCityModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          if (nameInput) nameInput.focus();
+        }
+      }
+
+      function closeCustomCityModal() {
+        const modal = document.getElementById('customCityModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function openFuelFeedModal() {
+        const input = document.getElementById('fuelFeedUrlInput');
+        const statusLine = document.getElementById('fuelFeedStatusLine');
+        if (input) input.value = state.fuelFeedUrl || '';
+        if (statusLine) {
+          if (state.isLiveFuel) {
+            const cCount = Object.keys(state.liveFuelRates).length;
+            const sCount = Object.keys(state.liveStateFuelRates).length;
+            statusLine.textContent = `Connected ✓ Loaded ${cCount} cities & ${sCount} states${state.liveFuelUpdatedAt ? ' (updated ' + state.liveFuelUpdatedAt + ')' : ''}.`;
+            statusLine.className = 'mt-1.5 text-[11px] text-emerald-400';
+          } else if (state.fuelFeedUrl) {
+            statusLine.textContent = 'Waiting for fuel.json — publish your GitHub Action first, then click Save & Sync Now.';
+            statusLine.className = 'mt-1.5 text-[11px] text-amber-300';
+          } else {
+            statusLine.textContent = 'Fuel feed disabled — using verified baseline + local edits.';
+            statusLine.className = 'mt-1.5 text-[11px] text-slate-400';
+          }
+        }
+        const modal = document.getElementById('fuelFeedModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeFuelFeedModal() {
+        const modal = document.getElementById('fuelFeedModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function openCitiesModal() {
+        renderCitiesModal();
+        const modal = document.getElementById('citiesModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeCitiesModal() {
+        const modal = document.getElementById('citiesModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function openEditFuelModal(cityId) {
+        const raw = BASE_CITIES.find(c => c.id === cityId);
+        if (!raw) return;
+        const computed = getCityComputed(raw);
+        document.getElementById('editFuelCityId').value = cityId;
+        document.getElementById('editFuelCityTitle').textContent = `${raw.name}, ${raw.state}`;
+        document.getElementById('editPetrolInput').value = computed.petrol.toFixed(2);
+        document.getElementById('editDieselInput').value = computed.diesel.toFixed(2);
+        document.getElementById('editCngInput').value = computed.cng.toFixed(2);
+        document.getElementById('editLpgInput').value = computed.lpg.toFixed(2);
+        const modal = document.getElementById('editFuelModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeEditFuelModal() {
+        const modal = document.getElementById('editFuelModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      function setAutoRefreshInterval(ms) {
+        if (autoRefreshTimer) {
+          clearInterval(autoRefreshTimer);
+          autoRefreshTimer = null;
+        }
+        state.autoRefreshMs = ms;
+        if (ms > 0) {
+          autoRefreshTimer = setInterval(() => refreshPrices(false), ms);
+          showToast(`Auto-refresh set to every ${ms / 1000}s`);
+        }
+      }
+
+      // --- Event Listeners ---
+      function bindEvents() {
+        document.getElementById('refreshBtn')?.addEventListener('click', () => refreshPrices(true));
+
+        document.getElementById('autoRefreshSelect')?.addEventListener('change', e => {
+          setAutoRefreshInterval(Number(e.target.value) || 0);
+        });
+
+        document.querySelectorAll('.basis-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.bullionBasis = btn.getAttribute('data-basis') || 'retail';
+            saveState();
+            renderAll();
+            showToast(state.bullionBasis === 'bullion' ? 'Switched to Zaveri Bazar Bullion Spot basis' : 'Switched to Indian Retail Jewellery basis');
+          });
+        });
+
+        document.getElementById('fuelFeedBtn')?.addEventListener('click', openFuelFeedModal);
+        document.getElementById('closeFuelFeedBtn')?.addEventListener('click', closeFuelFeedModal);
+        document.getElementById('cancelFuelFeedBtn')?.addEventListener('click', closeFuelFeedModal);
+        document.getElementById('fuelFeedModal')?.addEventListener('click', e => {
+          if (e.target === e.currentTarget) closeFuelFeedModal();
+        });
+        document.getElementById('clearFuelFeedBtn')?.addEventListener('click', () => {
+          state.fuelFeedUrl = '';
+          state.liveFuelRates = {};
+          state.liveStateFuelRates = {};
+          state.isLiveFuel = false;
+          saveState();
+          closeFuelFeedModal();
+          renderAll();
+          showToast('Live fuel feed disabled', 'amber');
+        });
+        document.getElementById('fuelFeedForm')?.addEventListener('submit', async e => {
+          e.preventDefault();
+          const url = (document.getElementById('fuelFeedUrlInput')?.value || '').trim();
+          state.fuelFeedUrl = url;
+          saveState();
+          closeFuelFeedModal();
+          await refreshPrices(true);
+        });
+
+        document.getElementById('manageCitiesBtn')?.addEventListener('click', openCitiesModal);
+        document.getElementById('closeCitiesModalBtn')?.addEventListener('click', closeCitiesModal);
+        document.getElementById('doneCitiesModalBtn')?.addEventListener('click', closeCitiesModal);
+
+        document.getElementById('citiesModal')?.addEventListener('click', e => {
+          if (e.target === e.currentTarget) closeCitiesModal();
+        });
+
+        document.getElementById('modalCitySearchInput')?.addEventListener('input', e => {
+          state.modalSearchQuery = e.target.value || '';
+          renderCitiesModal();
+        });
+
+        document.getElementById('regionFilterBar')?.addEventListener('click', e => {
+          const btn = e.target.closest('button[data-region]');
+          if (!btn) return;
+          state.modalRegion = btn.getAttribute('data-region') || 'All';
+          renderCitiesModal();
+        });
+
+        document.getElementById('selectAllCitiesBtn')?.addEventListener('click', () => {
+          state.trackedIds = [...MAJOR_22_IDS];
+          saveState();
+          renderCitiesModal();
+          renderAll();
+          showToast('Tracking 22 major Indian cities');
+        });
+
+        document.getElementById('presetWestBtn')?.addEventListener('click', () => {
+          state.trackedIds = ['dhule|maharashtra', 'jalgaon|maharashtra', 'nashik|maharashtra', 'surat|gujarat', 'mumbai|maharashtra', 'pune|maharashtra', 'new delhi|delhi'];
+          state.primaryId = 'dhule|maharashtra';
+          saveState();
+          renderCitiesModal();
+          renderAll();
+          showToast('Loaded Surat, Dhule, Jalgaon, Nashik & Metro watchlist');
+        });
+
+        document.getElementById('citiesChecklist')?.addEventListener('change', e => {
+          const input = e.target.closest('input[data-toggle-city]');
+          if (!input) return;
+          const id = input.getAttribute('data-toggle-city');
+          if (input.checked) {
+            if (!state.trackedIds.includes(id)) state.trackedIds.push(id);
+          } else {
+            if (state.trackedIds.length <= 1) {
+              input.checked = true;
+              showToast('Keep at least 1 city tracked', 'amber');
+              return;
+            }
+            state.trackedIds = state.trackedIds.filter(x => x !== id);
+            if (state.primaryId === id) state.primaryId = state.trackedIds[0];
+          }
+          saveState();
+          renderCitiesModal();
+          renderAll();
+        });
+
+        document.getElementById('cityPillsContainer')?.addEventListener('click', e => {
+          const removeBtn = e.target.closest('button[data-remove-city]');
+          if (removeBtn) {
+            e.stopPropagation();
+            removeTrackedCity(removeBtn.getAttribute('data-remove-city'));
+            return;
+          }
+          const btn = e.target.closest('button[data-city-pill]');
+          if (!btn) return;
+          state.primaryId = btn.getAttribute('data-city-pill');
+          saveState();
+          renderAll();
+        });
+
+        const addInput = document.getElementById('districtAddInput');
+        const ddEl = document.getElementById('districtDropdown');
+        addInput?.addEventListener('input', () => {
+          state.dropdownIndex = 0;
+          renderDistrictDropdown();
+        });
+        addInput?.addEventListener('focus', () => {
+          if (addInput.value.trim()) renderDistrictDropdown();
+        });
+        addInput?.addEventListener('keydown', e => {
+          const matches = getDistrictMatches(addInput.value);
+          if (!matches.length) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            state.dropdownIndex = (state.dropdownIndex + 1) % matches.length;
+            renderDistrictDropdown();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            state.dropdownIndex = (state.dropdownIndex - 1 + matches.length) % matches.length;
+            renderDistrictDropdown();
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            const picked = matches[state.dropdownIndex] || matches[0];
+            if (picked) {
+              addTrackedCity(picked.id);
+              addInput.value = '';
+              if (ddEl) ddEl.classList.add('hidden');
+            }
+          } else if (e.key === 'Escape') {
+            if (ddEl) ddEl.classList.add('hidden');
+          }
+        });
+        ddEl?.addEventListener('click', e => {
+          const quickBtn = e.target.closest('button[data-quick-custom]');
+          if (quickBtn) {
+            const name = quickBtn.getAttribute('data-quick-custom') || '';
+            if (addInput) addInput.value = '';
+            ddEl.classList.add('hidden');
+            openCustomCityModal(name);
+            return;
+          }
+          const btn = e.target.closest('button[data-pick-district]');
+          if (!btn) return;
+          addTrackedCity(btn.getAttribute('data-pick-district'));
+          if (addInput) addInput.value = '';
+          ddEl.classList.add('hidden');
+        });
+
+        document.getElementById('openCustomCityBtn')?.addEventListener('click', () => {
+          const typed = addInput ? addInput.value.trim() : '';
+          openCustomCityModal(typed);
+        });
+        document.getElementById('closeCustomCityBtn')?.addEventListener('click', closeCustomCityModal);
+        document.getElementById('cancelCustomCityBtn')?.addEventListener('click', closeCustomCityModal);
+        document.getElementById('customCityModal')?.addEventListener('click', e => {
+          if (e.target === e.currentTarget) closeCustomCityModal();
+        });
+        document.getElementById('customCityStateSelect')?.addEventListener('change', e => {
+          prefillCustomFuelFromState(e.target.value);
+        });
+        document.getElementById('customCityForm')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = (document.getElementById('customCityName')?.value || '').trim();
+          const selState = document.getElementById('customCityStateSelect')?.value || 'Maharashtra';
+          const otherRegion = (document.getElementById('customOtherRegionInput')?.value || '').trim();
+          const stateLabel = selState === '__other__' ? (otherRegion || 'Custom') : selState;
+          const petrol = Number(document.getElementById('customPetrolInput')?.value);
+          const diesel = Number(document.getElementById('customDieselInput')?.value);
+          const cng = Number(document.getElementById('customCngInput')?.value);
+          const lpg = Number(document.getElementById('customLpgInput')?.value);
+          if (!name || ![petrol, diesel, cng, lpg].every(v => Number.isFinite(v) && v > 0)) return;
+
+          const sb = STATE_BENCHMARKS[selState] || STATE_BENCHMARKS['Maharashtra'];
+          const id = `custom:${name.toLowerCase()}|${stateLabel.toLowerCase()}`;
+          const newCity = {
+            id,
+            name,
+            state: stateLabel,
+            label: `${name} (${stateLabel})`,
+            region: sb.region || 'Maharashtra',
+            alias: '',
+            isCustomCity: true,
+            isVerifiedDistrict: false,
+            gold24: sb.gold24,
+            gold22: sb.gold22,
+            gold18: sb.gold18,
+            silverKg: 175000,
+            petrol: Number(petrol.toFixed(2)),
+            diesel: Number(diesel.toFixed(2)),
+            cng: Number(cng.toFixed(2)),
+            lpg: Number(lpg.toFixed(2))
+          };
+          registerCustomCityObj(newCity);
+          if (!state.customCities.some(c => c.id === id)) {
+            state.customCities.push(newCity);
+          }
+          if (!state.trackedIds.includes(id)) {
+            state.trackedIds.push(id);
+          }
+          state.primaryId = id;
+          saveState();
+          closeCustomCityModal();
+          if (addInput) addInput.value = '';
+          renderAll();
+          showToast(`Added custom city: ${newCity.label}`);
+        });
+        document.addEventListener('click', e => {
+          if (!ddEl || !addInput) return;
+          if (!ddEl.contains(e.target) && e.target !== addInput) {
+            ddEl.classList.add('hidden');
+          }
+        });
+
+        document.querySelectorAll('.karat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.karat = btn.getAttribute('data-karat');
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('goldUnitSelect')?.addEventListener('change', e => {
+          state.goldUnitGrams = Number(e.target.value) || 10;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('silverUnitSelect')?.addEventListener('change', e => {
+          state.silverUnitGrams = Number(e.target.value) || 1000;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('citySearchInput')?.addEventListener('input', e => {
+          state.searchQuery = e.target.value || '';
+          renderTable();
+        });
+
+        document.getElementById('sortSelect')?.addEventListener('change', e => {
+          state.sortBy = e.target.value || 'default';
+          renderTable();
+        });
+
+        document.getElementById('cityTableBody')?.addEventListener('click', e => {
+          const editBtn = e.target.closest('button[data-edit-fuel]');
+          if (editBtn) {
+            e.stopPropagation();
+            openEditFuelModal(editBtn.getAttribute('data-edit-fuel'));
+            return;
+          }
+          const row = e.target.closest('tr[data-row-city]');
+          if (row) {
+            state.primaryId = row.getAttribute('data-row-city');
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.querySelectorAll('.trend-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.trendTab = btn.getAttribute('data-trend');
+            renderControlsState();
+            renderCharts();
+          });
+        });
+
+        document.getElementById('calcTabBullion')?.addEventListener('click', () => {
+          state.calcTab = 'bullion';
+          renderControlsState();
+        });
+
+        document.getElementById('calcTabFuel')?.addEventListener('click', () => {
+          state.calcTab = 'fuel';
+          renderControlsState();
+        });
+
+        document.getElementById('calcTabCurrency')?.addEventListener('click', () => {
+          state.calcTab = 'currency';
+          renderControlsState();
+          updateCurrencyConverter();
+        });
+
+        ['calcFxAmount', 'calcFxFrom', 'calcFxTo'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', updateCurrencyConverter);
+            el.addEventListener('change', updateCurrencyConverter);
+          }
+        });
+
+        document.getElementById('calcFxSwapBtn')?.addEventListener('click', () => {
+          const fromSel = document.getElementById('calcFxFrom');
+          const toSel = document.getElementById('calcFxTo');
+          if (fromSel && toSel) {
+            const tmp = fromSel.value;
+            fromSel.value = toSel.value;
+            toSel.value = tmp;
+            updateCurrencyConverter();
+          }
+        });
+
+        document.querySelectorAll('.fx-amt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const amtEl = document.getElementById('calcFxAmount');
+            if (amtEl) {
+              amtEl.value = btn.getAttribute('data-fx-amt') || '100';
+              updateCurrencyConverter();
+            }
+          });
+        });
+
+        document.getElementById('fxQuickPairsGrid')?.addEventListener('click', e => {
+          const btn = e.target.closest('.fx-pair-card');
+          if (!btn) return;
+          const code = btn.getAttribute('data-fx-pair');
+          const fromSel = document.getElementById('calcFxFrom');
+          const toSel = document.getElementById('calcFxTo');
+          if (fromSel && toSel && code) {
+            fromSel.value = code;
+            toSel.value = 'INR';
+            updateCurrencyConverter();
+          }
+        });
+
+        document.getElementById('themeToggleBtn')?.addEventListener('click', () => {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          saveState();
+          applyTheme();
+          renderCharts();
+          showToast(state.theme === 'light' ? 'Switched to Daylight theme' : 'Switched to Midnight Dark theme');
+        });
+
+        const bpSlider = document.getElementById('buyPowerSlider');
+        const bpInput = document.getElementById('buyPowerInput');
+        bpSlider?.addEventListener('input', e => {
+          state.buyPowerAmount = Number(e.target.value) || 5000;
+          if (bpInput) bpInput.value = state.buyPowerAmount;
+          renderBuyingPower();
+        });
+        bpInput?.addEventListener('input', e => {
+          const v = Math.max(1, Number(e.target.value) || 1);
+          state.buyPowerAmount = v;
+          if (bpSlider) bpSlider.value = Math.min(100000, v);
+          renderBuyingPower();
+        });
+        document.querySelectorAll('.buy-preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const v = Number(btn.getAttribute('data-buy-amt')) || 5000;
+            state.buyPowerAmount = v;
+            if (bpSlider) bpSlider.value = Math.min(100000, v);
+            if (bpInput) bpInput.value = v;
+            renderBuyingPower();
+          });
+        });
+
+        ['duelCityA', 'duelCityB', 'duelTankLitres'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', renderCityDuel);
+            el.addEventListener('change', renderCityDuel);
+          }
+        });
+        document.getElementById('duelSwapBtn')?.addEventListener('click', () => {
+          const selA = document.getElementById('duelCityA');
+          const selB = document.getElementById('duelCityB');
+          if (selA && selB) {
+            const tmp = selA.value;
+            selA.value = selB.value;
+            selB.value = tmp;
+            renderCityDuel();
+          }
+        });
+
+        document.querySelectorAll('.lb-fuel-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.leaderboardFuel = btn.getAttribute('data-lb-fuel') || 'petrol';
+            renderLeaderboard();
+          });
+        });
+
+        ['lbCheapestList', 'lbCostliestList', 'lbHubButtons'].forEach(listId => {
+          document.getElementById(listId)?.addEventListener('click', e => {
+            const row = e.target.closest('.lb-city-row');
+            if (!row) return;
+            const cid = row.getAttribute('data-lb-city');
+            if (cid && CITY_BY_ID.has(cid)) {
+              if (!state.trackedIds.includes(cid)) state.trackedIds.push(cid);
+              state.primaryId = cid;
+              saveState();
+              renderAll();
+              const c = CITY_BY_ID.get(cid);
+              showToast(`Focused ${c.name} (${c.state})`);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        });
+
+        document.getElementById('calcFuelType')?.addEventListener('change', e => {
+          const mileageEl = document.getElementById('calcMileage');
+          if (mileageEl) {
+            const val = e.target.value;
+            mileageEl.value = val === 'cng' ? '26' : val === 'diesel' ? '22' : '18';
+          }
+          updateCalculators();
+        });
+
+        ['calcBullionCity', 'calcMetalType', 'calcWeightGrams', 'calcMakingPct', 'calcIncludeGst',
+          'calcFuelCity', 'calcFuelType', 'calcDistanceKm', 'calcMileage'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', updateCalculators);
+            el.addEventListener('change', updateCalculators);
+          }
+        });
+
+        // Edit Fuel Modal listeners
+        document.getElementById('closeEditFuelBtn')?.addEventListener('click', closeEditFuelModal);
+        document.getElementById('cancelEditFuelBtn')?.addEventListener('click', closeEditFuelModal);
+        document.getElementById('editFuelModal')?.addEventListener('click', e => {
+          if (e.target === e.currentTarget) closeEditFuelModal();
+        });
+
+        document.getElementById('editFuelForm')?.addEventListener('submit', e => {
+          e.preventDefault();
+          const cityId = document.getElementById('editFuelCityId').value;
+          const petrol = Number(document.getElementById('editPetrolInput').value);
+          const diesel = Number(document.getElementById('editDieselInput').value);
+          const cng = Number(document.getElementById('editCngInput').value);
+          const lpg = Number(document.getElementById('editLpgInput').value);
+          if (!cityId || ![petrol, diesel, cng, lpg].every(v => Number.isFinite(v) && v > 0)) return;
+          state.customFuelOverrides[cityId] = {
+            petrol: Number(petrol.toFixed(2)),
+            diesel: Number(diesel.toFixed(2)),
+            cng: Number(cng.toFixed(2)),
+            lpg: Number(lpg.toFixed(2))
+          };
+          saveState();
+          closeEditFuelModal();
+          renderAll();
+          showToast('Local fuel, CNG & LPG rates saved');
+        });
+
+        document.getElementById('resetFuelCityBtn')?.addEventListener('click', () => {
+          const cityId = document.getElementById('editFuelCityId').value;
+          if (cityId && state.customFuelOverrides[cityId]) {
+            delete state.customFuelOverrides[cityId];
+            saveState();
+          }
+          closeEditFuelModal();
+          renderAll();
+          showToast('Reset to verified OMC rates');
+        });
+      }
+
+      // --- Init on Every Page Open ---
+      document.addEventListener('DOMContentLoaded', () => {
+        loadSavedState();
+        bindEvents();
+        renderAll();
+        refreshPrices(false);
+      });
+    })();
+  </script>
+</body>
+</html>
