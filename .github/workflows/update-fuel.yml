@@ -1,9 +1,9 @@
 name: Update Daily Fuel Prices
-
 on:
   schedule:
-    - cron: '13 1 * * *' # Runs daily at 6:30 AM IST
-  workflow_dispatch:    # Lets you click "Run workflow" manually
+    - cron: '37 0 * * *' # 6:07 AM IST (early run right after 6 AM revision)
+    - cron: '13 1 * * *' # 6:43 AM IST (backup run once sites finish updating)
+  workflow_dispatch:
 
 permissions:
   contents: write
