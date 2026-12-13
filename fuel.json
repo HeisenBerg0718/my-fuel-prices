@@ -1,6 +1,6 @@
 {
-  "updatedAt": "13 Dec 2026, 07:48 AM IST",
-  "districtCount": 159,
+  "updatedAt": "13 Dec 2026, 08:22 AM IST",
+  "districtCount": 199,
   "stateCount": 36,
   "states": {
     "andaman and nicobar islands": {
@@ -22,9 +22,9 @@
       "lpg": 955.0
     },
     "assam": {
-      "petrol": 98.19,
-      "diesel": 89.42,
-      "cng": 88.5,
+      "petrol": 106.16,
+      "diesel": 97.64,
+      "cng": 97.95,
       "lpg": 952.0
     },
     "bihar": {
@@ -46,15 +46,15 @@
       "lpg": 974.0
     },
     "dadra and nagar haveli and daman and diu": {
-      "petrol": 99.44,
-      "diesel": 95.33,
-      "cng": 101.0,
+      "petrol": 92.55,
+      "diesel": 88.04,
+      "cng": 84.0,
       "lpg": 935.0
     },
     "delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
       "lpg": 942.0
     },
     "goa": {
@@ -64,15 +64,15 @@
       "lpg": 917.0
     },
     "gujarat": {
-      "petrol": 102.15,
-      "diesel": 98.27,
-      "cng": 100.77,
+      "petrol": 94.65,
+      "diesel": 90.32,
+      "cng": 80.5,
       "lpg": 947.5
     },
     "haryana": {
-      "petrol": 95.35,
-      "diesel": 88.19,
-      "cng": 82.12,
+      "petrol": 103.32,
+      "diesel": 95.96,
+      "cng": 94.95,
       "lpg": 911.5
     },
     "himachal pradesh": {
@@ -94,9 +94,9 @@
       "lpg": 960.5
     },
     "karnataka": {
-      "petrol": 102.92,
-      "diesel": 88.99,
-      "cng": 85.0,
+      "petrol": 111.01,
+      "diesel": 98.94,
+      "cng": 97.0,
       "lpg": 945.5
     },
     "kerala": {
@@ -130,14 +130,14 @@
       "lpg": 945.0
     },
     "manipur": {
-      "petrol": 107.27,
-      "diesel": 92.93,
+      "petrol": 99.13,
+      "diesel": 85.17,
       "cng": 90.0,
       "lpg": 976.5
     },
     "meghalaya": {
-      "petrol": 96.17,
-      "diesel": 87.56,
+      "petrol": 102.09,
+      "diesel": 93.82,
       "cng": 89.0,
       "lpg": 968.0
     },
@@ -184,9 +184,9 @@
       "lpg": 982.0
     },
     "tamil nadu": {
-      "petrol": 100.8,
-      "diesel": 92.39,
-      "cng": 88.5,
+      "petrol": 109.75,
+      "diesel": 101.55,
+      "cng": 103.59,
       "lpg": 918.5
     },
     "telangana": {
@@ -202,21 +202,21 @@
       "lpg": 965.0
     },
     "uttar pradesh": {
-      "petrol": 101.66,
-      "diesel": 95.14,
-      "cng": 107.0,
+      "petrol": 94.69,
+      "diesel": 87.81,
+      "cng": 94.0,
       "lpg": 940.5
     },
     "uttarakhand": {
-      "petrol": 93.45,
-      "diesel": 88.32,
-      "cng": 91.0,
+      "petrol": 100.81,
+      "diesel": 96.17,
+      "cng": 105.0,
       "lpg": 922.0
     },
     "west bengal": {
-      "petrol": 105.01,
-      "diesel": 91.82,
-      "cng": 89.5,
+      "petrol": 113.59,
+      "diesel": 99.92,
+      "cng": 104.49,
       "lpg": 929.0
     }
   },
@@ -280,6 +280,66 @@
       "diesel": 105.73,
       "cng": 98.0,
       "lpg": 960.5
+    },
+    "baksa|assam": {
+      "petrol": 106.16,
+      "diesel": 97.64,
+      "cng": 97.95,
+      "lpg": 952.0
+    },
+    "barpeta|assam": {
+      "petrol": 106.33,
+      "diesel": 97.77,
+      "cng": 97.95,
+      "lpg": 952.0
+    },
+    "biswanath chariali|assam": {
+      "petrol": 106.56,
+      "diesel": 98.0,
+      "cng": 97.95,
+      "lpg": 952.0
+    },
+    "bongaigaon|assam": {
+      "petrol": 101.31,
+      "diesel": 93.09,
+      "cng": 97.95,
+      "lpg": 952.0
+    },
+    "cachar|assam": {
+      "petrol": 106.51,
+      "diesel": 97.97,
+      "cng": 86.5,
+      "lpg": 952.0
+    },
+    "chirang|assam": {
+      "petrol": 101.31,
+      "diesel": 93.09,
+      "cng": 97.95,
+      "lpg": 952.0
+    },
+    "darrang|assam": {
+      "petrol": 106.64,
+      "diesel": 98.06,
+      "cng": 97.95,
+      "lpg": 952.0
+    },
+    "dhemaji|assam": {
+      "petrol": 107.0,
+      "diesel": 98.41,
+      "cng": 83.0,
+      "lpg": 952.0
+    },
+    "dibrugarh|assam": {
+      "petrol": 107.77,
+      "diesel": 99.16,
+      "cng": 77.08,
+      "lpg": 952.0
+    },
+    "dima hasao|assam": {
+      "petrol": 106.51,
+      "diesel": 97.97,
+      "cng": 97.95,
+      "lpg": 952.0
     },
     "araria|bihar": {
       "petrol": 115.06,
@@ -347,83 +407,65 @@
       "cng": 99.0,
       "lpg": 912.5
     },
-    "daman|dadra and nagar haveli and daman and diu": {
-      "petrol": 99.44,
-      "diesel": 95.33,
-      "cng": 101.0,
-      "lpg": 935.0
+    "ambala|haryana": {
+      "petrol": 103.32,
+      "diesel": 95.96,
+      "cng": 94.95,
+      "lpg": 911.5
     },
-    "diu|dadra and nagar haveli and daman and diu": {
-      "petrol": 100.46,
-      "diesel": 96.35,
-      "cng": 99.9,
-      "lpg": 935.0
+    "bhiwani|haryana": {
+      "petrol": 103.71,
+      "diesel": 96.36,
+      "cng": 104.29,
+      "lpg": 911.5
     },
-    "new delhi|delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
-      "lpg": 942.0
+    "faridabad|haryana": {
+      "petrol": 103.35,
+      "diesel": 96.01,
+      "cng": 104.6,
+      "lpg": 911.5
     },
-    "ahmedabad|gujarat": {
-      "petrol": 102.15,
-      "diesel": 98.27,
-      "cng": 100.77,
-      "lpg": 947.5
+    "fatehabad|haryana": {
+      "petrol": 103.66,
+      "diesel": 96.29,
+      "cng": 94.3,
+      "lpg": 911.5
     },
-    "amreli|gujarat": {
-      "petrol": 102.89,
-      "diesel": 99.02,
-      "cng": 93.76,
-      "lpg": 947.5
+    "gurgaon|haryana": {
+      "petrol": 102.97,
+      "diesel": 95.64,
+      "cng": 94.01,
+      "lpg": 911.5
     },
-    "anand|gujarat": {
-      "petrol": 101.77,
-      "diesel": 97.89,
-      "cng": 93.76,
-      "lpg": 947.5
+    "hisar|haryana": {
+      "petrol": 103.78,
+      "diesel": 96.4,
+      "cng": 89.0,
+      "lpg": 911.5
     },
-    "bharuch|gujarat": {
-      "petrol": 102.61,
-      "diesel": 98.73,
-      "cng": 93.76,
-      "lpg": 947.5
+    "jhajjar|haryana": {
+      "petrol": 102.97,
+      "diesel": 95.63,
+      "cng": 91.0,
+      "lpg": 911.5
     },
-    "bhavnagar|gujarat": {
-      "petrol": 103.41,
-      "diesel": 99.53,
-      "cng": 93.76,
-      "lpg": 947.5
-    },
-    "botad|gujarat": {
-      "petrol": 103.08,
-      "diesel": 99.2,
-      "cng": 93.76,
-      "lpg": 947.5
-    },
-    "dahod|gujarat": {
-      "petrol": 102.49,
-      "diesel": 98.61,
-      "cng": 93.76,
-      "lpg": 947.5
-    },
-    "gandhinagar|gujarat": {
-      "petrol": 102.04,
-      "diesel": 98.15,
-      "cng": 93.76,
-      "lpg": 947.5
-    },
-    "jamnagar|gujarat": {
-      "petrol": 102.31,
-      "diesel": 98.43,
-      "cng": 93.76,
-      "lpg": 947.5
-    },
-    "junagadh|gujarat": {
-      "petrol": 102.66,
-      "diesel": 98.78,
+    "jind|haryana": {
+      "petrol": 102.97,
+      "diesel": 95.62,
       "cng": 96.5,
-      "lpg": 947.5
+      "lpg": 911.5
+    },
+    "kaithal|haryana": {
+      "petrol": 102.96,
+      "diesel": 95.61,
+      "cng": 94.32,
+      "lpg": 911.5
+    },
+    "karnal|haryana": {
+      "petrol": 102.22,
+      "diesel": 94.89,
+      "cng": 93.32,
+      "lpg": 911.5
     },
     "bilaspur(hp)|himachal pradesh": {
       "petrol": 102.08,
@@ -544,6 +586,66 @@
       "diesel": 100.97,
       "cng": 108.46,
       "lpg": 960.5
+    },
+    "bagalkot|karnataka": {
+      "petrol": 111.01,
+      "diesel": 98.94,
+      "cng": 97.0,
+      "lpg": 945.5
+    },
+    "bangalore|karnataka": {
+      "petrol": 111.68,
+      "diesel": 99.56,
+      "cng": 99.0,
+      "lpg": 945.5
+    },
+    "belgaum|karnataka": {
+      "petrol": 110.71,
+      "diesel": 98.67,
+      "cng": 105.0,
+      "lpg": 945.5
+    },
+    "bellary|karnataka": {
+      "petrol": 112.02,
+      "diesel": 100.0,
+      "cng": 97.38,
+      "lpg": 945.5
+    },
+    "bidar|karnataka": {
+      "petrol": 111.2,
+      "diesel": 99.11,
+      "cng": 97.88,
+      "lpg": 945.5
+    },
+    "bijapur|karnataka": {
+      "petrol": 110.67,
+      "diesel": 98.63,
+      "cng": 97.0,
+      "lpg": 945.5
+    },
+    "chikmagalur|karnataka": {
+      "petrol": 111.94,
+      "diesel": 99.44,
+      "cng": 97.0,
+      "lpg": 945.5
+    },
+    "chitradurga|karnataka": {
+      "petrol": 112.09,
+      "diesel": 100.07,
+      "cng": 93.0,
+      "lpg": 945.5
+    },
+    "dakshina kannada|karnataka": {
+      "petrol": 110.1,
+      "diesel": 98.03,
+      "cng": 98.5,
+      "lpg": 945.5
+    },
+    "davangere|karnataka": {
+      "petrol": 112.04,
+      "diesel": 100.02,
+      "cng": 93.0,
+      "lpg": 945.5
     },
     "alappuzha|kerala": {
       "petrol": 114.19,
@@ -725,53 +827,47 @@
       "cng": 110.48,
       "lpg": 945.0
     },
-    "bishnupur|manipur": {
-      "petrol": 107.27,
-      "diesel": 92.93,
-      "cng": 90.0,
-      "lpg": 976.5
+    "east garo hills|meghalaya": {
+      "petrol": 102.09,
+      "diesel": 93.82,
+      "cng": 89.0,
+      "lpg": 968.0
     },
-    "chandel|manipur": {
-      "petrol": 107.31,
-      "diesel": 92.97,
-      "cng": 90.0,
-      "lpg": 976.5
+    "east khasi hills|meghalaya": {
+      "petrol": 100.6,
+      "diesel": 92.38,
+      "cng": 89.0,
+      "lpg": 968.0
     },
-    "churachandpur|manipur": {
-      "petrol": 107.32,
-      "diesel": 92.97,
-      "cng": 90.0,
-      "lpg": 976.5
+    "ri bhoi|meghalaya": {
+      "petrol": 100.69,
+      "diesel": 92.48,
+      "cng": 89.0,
+      "lpg": 968.0
     },
-    "imphal|manipur": {
-      "petrol": 106.9,
-      "diesel": 92.59,
-      "cng": 90.0,
-      "lpg": 976.5
+    "shillong|meghalaya": {
+      "petrol": 102.64,
+      "diesel": 94.13,
+      "cng": 89.0,
+      "lpg": 968.0
     },
-    "senapati|manipur": {
-      "petrol": 107.87,
-      "diesel": 93.47,
-      "cng": 90.0,
-      "lpg": 976.5
+    "south garo hills|meghalaya": {
+      "petrol": 102.34,
+      "diesel": 94.12,
+      "cng": 89.0,
+      "lpg": 968.0
     },
-    "tamenglong|manipur": {
-      "petrol": 108.33,
-      "diesel": 93.89,
-      "cng": 90.0,
-      "lpg": 976.5
+    "west garo hills|meghalaya": {
+      "petrol": 102.13,
+      "diesel": 93.86,
+      "cng": 89.0,
+      "lpg": 968.0
     },
-    "thoubal|manipur": {
-      "petrol": 107.21,
-      "diesel": 92.87,
-      "cng": 90.0,
-      "lpg": 976.5
-    },
-    "ukhrul|manipur": {
-      "petrol": 107.65,
-      "diesel": 93.27,
-      "cng": 90.0,
-      "lpg": 976.5
+    "west khasi hills|meghalaya": {
+      "petrol": 102.65,
+      "diesel": 94.42,
+      "cng": 89.0,
+      "lpg": 968.0
     },
     "angul|odisha": {
       "petrol": 110.26,
@@ -953,6 +1049,66 @@
       "cng": 106.85,
       "lpg": 906.5
     },
+    "ariyalur|tamil nadu": {
+      "petrol": 109.75,
+      "diesel": 101.55,
+      "cng": 103.59,
+      "lpg": 918.5
+    },
+    "chengalpattu|tamil nadu": {
+      "petrol": 107.74,
+      "diesel": 99.55,
+      "cng": 101.5,
+      "lpg": 918.5
+    },
+    "chennai|tamil nadu": {
+      "petrol": 107.74,
+      "diesel": 99.55,
+      "cng": 101.5,
+      "lpg": 918.5
+    },
+    "coimbatore|tamil nadu": {
+      "petrol": 108.63,
+      "diesel": 100.45,
+      "cng": 99.8,
+      "lpg": 918.5
+    },
+    "cuddalore|tamil nadu": {
+      "petrol": 109.12,
+      "diesel": 100.94,
+      "cng": 101.45,
+      "lpg": 918.5
+    },
+    "dharmapuri|tamil nadu": {
+      "petrol": 109.24,
+      "diesel": 101.06,
+      "cng": 99.8,
+      "lpg": 918.5
+    },
+    "dindigul|tamil nadu": {
+      "petrol": 108.36,
+      "diesel": 100.2,
+      "cng": 102.0,
+      "lpg": 918.5
+    },
+    "erode|tamil nadu": {
+      "petrol": 108.67,
+      "diesel": 100.48,
+      "cng": 102.47,
+      "lpg": 918.5
+    },
+    "kallakurichi|tamil nadu": {
+      "petrol": 109.62,
+      "diesel": 101.39,
+      "cng": 102.0,
+      "lpg": 918.5
+    },
+    "kanchipuram|tamil nadu": {
+      "petrol": 107.87,
+      "diesel": 99.65,
+      "cng": 98.5,
+      "lpg": 918.5
+    },
     "adilabad|telangana": {
       "petrol": 117.08,
       "diesel": 105.25,
@@ -1013,70 +1169,130 @@
       "cng": 115.0,
       "lpg": 955.0
     },
-    "agra|uttar pradesh": {
-      "petrol": 101.66,
-      "diesel": 95.14,
-      "cng": 107.0,
-      "lpg": 940.5
+    "almora|uttarakhand": {
+      "petrol": 100.81,
+      "diesel": 96.17,
+      "cng": 105.0,
+      "lpg": 922.0
     },
-    "aligarh|uttar pradesh": {
-      "petrol": 102.02,
-      "diesel": 95.47,
-      "cng": 107.0,
-      "lpg": 940.5
+    "bageshwar|uttarakhand": {
+      "petrol": 101.17,
+      "diesel": 96.62,
+      "cng": 105.0,
+      "lpg": 922.0
     },
-    "allahabad|uttar pradesh": {
-      "petrol": 102.36,
-      "diesel": 95.81,
-      "cng": 109.5,
-      "lpg": 940.5
+    "chamoli|uttarakhand": {
+      "petrol": 101.77,
+      "diesel": 97.05,
+      "cng": 105.0,
+      "lpg": 922.0
     },
-    "amroha|uttar pradesh": {
-      "petrol": 102.26,
-      "diesel": 95.74,
-      "cng": 106.0,
-      "lpg": 940.5
+    "champawat|uttarakhand": {
+      "petrol": 100.45,
+      "diesel": 95.98,
+      "cng": 99.9,
+      "lpg": 922.0
     },
-    "auraiya|uttar pradesh": {
-      "petrol": 102.26,
-      "diesel": 95.74,
-      "cng": 107.0,
-      "lpg": 940.5
+    "dehradun|uttarakhand": {
+      "petrol": 99.54,
+      "diesel": 95.05,
+      "cng": 99.9,
+      "lpg": 922.0
     },
-    "azamgarh|uttar pradesh": {
-      "petrol": 102.93,
-      "diesel": 96.29,
-      "cng": 107.0,
-      "lpg": 940.5
+    "haridwar|uttarakhand": {
+      "petrol": 101.55,
+      "diesel": 95.04,
+      "cng": 104.5,
+      "lpg": 922.0
     },
-    "baghpat|uttar pradesh": {
-      "petrol": 101.78,
-      "diesel": 95.27,
-      "cng": 95.0,
-      "lpg": 940.5
+    "nainital|uttarakhand": {
+      "petrol": 100.05,
+      "diesel": 95.58,
+      "cng": 103.5,
+      "lpg": 922.0
     },
-    "bahraich|uttar pradesh": {
-      "petrol": 102.16,
-      "diesel": 95.67,
-      "cng": 107.98,
-      "lpg": 940.5
+    "pauri|uttarakhand": {
+      "petrol": 101.79,
+      "diesel": 97.04,
+      "cng": 89.8,
+      "lpg": 922.0
     },
-    "ballia|uttar pradesh": {
-      "petrol": 102.61,
-      "diesel": 96.03,
-      "cng": 107.0,
-      "lpg": 940.5
+    "pithoragarh|uttarakhand": {
+      "petrol": 101.75,
+      "diesel": 97.06,
+      "cng": 105.0,
+      "lpg": 922.0
     },
-    "balrampur|uttar pradesh": {
-      "petrol": 102.17,
-      "diesel": 95.67,
-      "cng": 107.98,
-      "lpg": 940.5
+    "rudraprayag|uttarakhand": {
+      "petrol": 101.79,
+      "diesel": 97.04,
+      "cng": 105.0,
+      "lpg": 922.0
+    },
+    "alipurduar|west bengal": {
+      "petrol": 113.59,
+      "diesel": 99.92,
+      "cng": 104.49,
+      "lpg": 929.0
+    },
+    "bankura|west bengal": {
+      "petrol": 113.47,
+      "diesel": 99.82,
+      "cng": 102.49,
+      "lpg": 929.0
+    },
+    "birbhum|west bengal": {
+      "petrol": 113.91,
+      "diesel": 100.23,
+      "cng": 104.5,
+      "lpg": 929.0
+    },
+    "dakshin dinajpur|west bengal": {
+      "petrol": 114.17,
+      "diesel": 100.47,
+      "cng": 104.5,
+      "lpg": 929.0
+    },
+    "darjeeling|west bengal": {
+      "petrol": 113.18,
+      "diesel": 99.54,
+      "cng": 104.5,
+      "lpg": 929.0
+    },
+    "hooghly|west bengal": {
+      "petrol": 113.77,
+      "diesel": 100.1,
+      "cng": 102.49,
+      "lpg": 929.0
+    },
+    "howrah|west bengal": {
+      "petrol": 113.5,
+      "diesel": 99.82,
+      "cng": 102.49,
+      "lpg": 929.0
+    },
+    "jalpaiguri|west bengal": {
+      "petrol": 113.6,
+      "diesel": 99.94,
+      "cng": 104.5,
+      "lpg": 929.0
+    },
+    "jhargram|west bengal": {
+      "petrol": 114.36,
+      "diesel": 100.61,
+      "cng": 104.5,
+      "lpg": 929.0
+    },
+    "kolkata|west bengal": {
+      "petrol": 113.51,
+      "diesel": 99.82,
+      "cng": 103.0,
+      "lpg": 929.0
     },
     "jalgaon|maharashtra": {
-      "petrol": 111.78,
-      "diesel": 98.48,
-      "cng": 110.48,
+      "petrol": 112.6,
+      "diesel": 99.23,
+      "cng": 101.6,
       "lpg": 945.0
     },
     "nashik|maharashtra": {
@@ -1086,9 +1302,9 @@
       "lpg": 945.0
     },
     "mumbai|maharashtra": {
-      "petrol": 111.78,
-      "diesel": 98.48,
-      "cng": 110.48,
+      "petrol": 111.21,
+      "diesel": 97.83,
+      "cng": 91.5,
       "lpg": 945.0
     },
     "pune|maharashtra": {
@@ -1103,23 +1319,23 @@
       "cng": 93.76,
       "lpg": 947.5
     },
+    "ahmedabad|gujarat": {
+      "petrol": 94.65,
+      "diesel": 90.32,
+      "cng": 80.5,
+      "lpg": 947.5
+    },
+    "new delhi|delhi": {
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
+      "lpg": 942.0
+    },
     "bengaluru urban|karnataka": {
-      "petrol": 102.92,
-      "diesel": 88.99,
-      "cng": 85.0,
+      "petrol": 111.68,
+      "diesel": 99.56,
+      "cng": 99.0,
       "lpg": 945.5
-    },
-    "chennai|tamil nadu": {
-      "petrol": 107.74,
-      "diesel": 99.55,
-      "cng": 101.5,
-      "lpg": 918.5
-    },
-    "kolkata|west bengal": {
-      "petrol": 113.51,
-      "diesel": 99.82,
-      "cng": 103.0,
-      "lpg": 929.0
     },
     "jaipur|rajasthan": {
       "petrol": 113.19,
@@ -1134,45 +1350,69 @@
       "lpg": 945.0
     },
     "mumbai suburban|maharashtra": {
-      "petrol": 111.78,
-      "diesel": 98.48,
-      "cng": 110.48,
+      "petrol": 111.21,
+      "diesel": 97.83,
+      "cng": 91.5,
       "lpg": 945.0
     },
-    "prayagraj|uttar pradesh": {
-      "petrol": 102.36,
-      "diesel": 95.81,
-      "cng": 109.5,
-      "lpg": 940.5
+    "bengaluru rural|karnataka": {
+      "petrol": 111.68,
+      "diesel": 99.56,
+      "cng": 99.0,
+      "lpg": 945.5
+    },
+    "belagavi|karnataka": {
+      "petrol": 110.71,
+      "diesel": 98.67,
+      "cng": 105.0,
+      "lpg": 945.5
+    },
+    "ballari|karnataka": {
+      "petrol": 112.02,
+      "diesel": 100.0,
+      "cng": 97.38,
+      "lpg": 945.5
+    },
+    "vijayapura|karnataka": {
+      "petrol": 110.67,
+      "diesel": 98.63,
+      "cng": 97.0,
+      "lpg": 945.5
+    },
+    "gurugram|haryana": {
+      "petrol": 102.97,
+      "diesel": 95.64,
+      "cng": 94.01,
+      "lpg": 911.5
     },
     "central delhi|delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
       "lpg": 942.0
     },
     "south delhi|delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
       "lpg": 942.0
     },
     "north delhi|delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
       "lpg": 942.0
     },
     "east delhi|delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
       "lpg": 942.0
     },
     "west delhi|delhi": {
-      "petrol": 102.12,
-      "diesel": 95.2,
-      "cng": 86.98,
+      "petrol": 94.77,
+      "diesel": 87.67,
+      "cng": 75.09,
       "lpg": 942.0
     }
   }
